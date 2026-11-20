@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pofyland — Your agents do the work. You make the calls.</title>
+<meta name="description" content="A calm, always-on aquarium for your AI agents on the Mac. Every Claude Code, Codex and Antigravity session becomes a Pofy. When one needs you, your phone buzzes.">
+<meta name="theme-color" content="#0d1a1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1a1d'/%3E%3Cpath d='M7 18a9 9 0 0 1 18 0z' fill='%239fdde6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pofy" viewBox="0 0 76 64">
+      <path class="p-leg" d="M22 36c-2 8 3 11 1 20M33 38c-1 8 3 12 0 20M44 38c1 8-3 12 0 20M55 36c2 8-3 11-1 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path class="p-body" d="M10 36C10 16 22 6 38 6s28 10 28 30c0 3-4 4-8 2-4 2-8 2-10 0-3 2-7 2-10 0-3 2-7 2-10 0-4 2-8 1-8-2z" fill="currentColor"/>
+      <ellipse cx="29" cy="25" rx="3" ry="3.6" fill="#0d1a1d"/>
+      <ellipse cx="47" cy="25" rx="3" ry="3.6" fill="#0d1a1d"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top"><svg class="logo"><use href="#pofy"/></svg>Pofyland</a>
+  <nav>
+    <a href="#moment">How it works</a>
+    <a href="#team">The team</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn small" href="https://github.com/konuksev/Pofyland/releases/latest">Download</a>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="sea" aria-hidden="true">
+    <div class="bubbles"></div>
+    <div class="fish f1"><svg><use href="#pofy"/></svg></div>
+    <div class="fish f2"><svg><use href="#pofy"/></svg></div>
+    <div class="fish f3"><svg><use href="#pofy"/></svg></div>
+    <div class="fish f4"><svg><use href="#pofy"/></svg></div>
+    <div class="fish waiting">
+      <span class="ring"></span>
+      <svg><use href="#pofy"/></svg>
+      <span class="bubble-q">Run the migration?</span>
+    </div>
+    <div class="glass-edge"></div>
+  </div>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Pofyland for Mac</p>
+    <h1>Your agents do the work. <br>You make the calls.</h1>
+    <p class="lede">A calm, always-on aquarium for your AI agents. Run them from your pocket.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/konuksev/Pofyland/releases/latest">Download for Mac</a>
+      <a class="btn ghost" href="https://github.com/konuksev/Pofyland">GitHub ↗</a>
+    </div>
+    <button class="copycmd" id="copycmd" type="button" aria-label="Copy install command">
+      <code>curl -fsSL https://raw.githubusercontent.com/konuksev/Pofyland/main/install.sh | sh</code>
+      <span class="copy-label">Copy</span>
+    </button>
+    <p class="fine">Apple silicon and Intel · v1.0.4 · Free, runs on your Mac</p>
+  </div>
+</section>
+
+<!-- 2. ONE LINE -->
+<section class="oneline">
+  <div class="wrap narrow">
+    <h2 class="big reveal">Not a dashboard. Not a pet.<br><span class="dim">The place where your agents wait for your call.</span></h2>
+  </div>
+</section>
+
+<!-- 3. THE MOMENT -->
+<section class="moment" id="moment">
+  <div class="sticky">
+    <div class="wrap moment-grid">
+      <div class="moment-copy">
+        <p class="eyebrow">The moment</p>
+        <ol class="steps">
+          <li data-i="0"><h3>A Pofy waits.</h3><p>Your agent hit a question. It swims to the glass and holds still.</p></li>
+          <li data-i="1"><h3>Your phone buzzes.</h3><p>Web Push to the Pofyland PWA. No terminal, no desk.</p></li>
+          <li data-i="2"><h3>You tap approve.</h3><p>Read the ask in plain words. Approve, answer or reply.</p></li>
+          <li data-i="3"><h3>It swims back to work.</h3><p>On the Mac too. <em>Every screen, the same sea.</em></p></li>
+        </ol>
+      </div>
+      <div class="moment-stage">
+        <div class="mac" id="mac">
+          <div class="mac-bar"><i></i><i></i><i></i><span>Pofyland</span></div>
+          <div class="mac-sea">
+            <div class="mfish" id="mfish">
+              <span class="ring"></span>
+              <svg><use href="#pofy"/></svg>
+            </div>
+            <div class="mstate" id="mstate">Waiting for you</div>
+            <div class="mcard" id="mcard">Run the migration on <b>staging-db</b>?</div>
+          </div>
+        </div>
+        <div class="phone" id="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="push" id="push">
+              <svg class="logo"><use href="#pofy"/></svg>
+              <div><b>Pofy 2 needs you</b><span>Run the migration on staging-db?</span></div>
+            </div>
+            <div class="pcard" id="pcard">
+              <span class="tag wait">Waiting · 0:12</span>
+              <h4>Run the migration?</h4>
+              <p>Adds 2 columns to <code>orders</code>. Reversible.</p>
+              <div class="pbtns"><button type="button" class="ghostb">Not now</button><button type="button" class="okb" id="approve">Approve</button></div>
+            </div>
+            <div class="pdone" id="pdone">Approved ✓<span>Pofy 2 is back at work</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TEAM -->
+<section class="team" id="team">
+  <div class="wrap">
+    <p class="eyebrow">The whole team</p>
+    <h2>One sea for every agent.</h2>
+    <p class="sub">Claude Code, Codex, Antigravity and Ulak share the same water. Each session is a Pofy. You see who is working, who is waiting, who is done.</p>
+    <div class="tank">
+      <div class="tfish t1"><svg><use href="#pofy"/></svg><span>Claude Code</span><small>refactoring auth</small></div>
+      <div class="tfish t2"><svg><use href="#pofy"/></svg><span>Codex</span><small>writing tests</small></div>
+      <div class="tfish t3 wait"><span class="ring"></span><svg><use href="#pofy"/></svg><span>Antigravity</span><small class="y">waiting · deploy?</small></div>
+      <div class="tfish t4"><svg><use href="#pofy"/></svg><span>Ulak</span><small>sorting your mail</small></div>
+    </div>
+    <ul class="proof3">
+      <li><b>Decisions in the world.</b> Answer inside the sea or on your phone.</li>
+      <li><b>One team.</b> Claude, Codex, Antigravity and Ulak side by side.</li>
+      <li><b>Relationships.</b> Same-file conflicts, one agent waiting on another, project swarms.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. POFY'S SCREEN -->
+<section class="screen" id="screen">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Pofy's screen</p>
+      <h2>See what it is really doing.</h2>
+      <p class="sub">Tap a Pofy and read its work in plain words, not a wall of logs. What it touched, what it is trying, what it needs from you.</p>
+    </div>
+    <div class="appcard">
+      <div class="appcard-head"><svg class="logo"><use href="#pofy"/></svg><div><b>Pofy 1 · Claude Code</b><small>auth-refactor</small></div><span class="tag work">Working</span></div>
+      <ul class="feed" id="feed">
+        <li>Reading <code>session.ts</code> to find where tokens expire</li>
+        <li>Editing 3 files to move the refresh logic into one place</li>
+        <li>Running the tests. 41 pass, 1 fails</li>
+        <li>Fixing the failing test: it expected the old expiry</li>
+      </ul>
+      <div class="appcard-foot">Sample text. Real sessions stream here live.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ISLANDS -->
+<section class="islands" id="islands">
+  <div class="wrap split rev">
+    <div class="isl-stage">
+      <div class="island i1"><div class="land"></div><span>web-app</span><small>3 changes</small></div>
+      <div class="island i2"><div class="land"></div><span>api</span><small>clean</small></div>
+      <div class="island i3"><div class="land"></div><span>docs</span><small>1 change</small></div>
+      <div class="gitpop"><span>web-app · 3 changes</span><button type="button" class="okb">Commit &amp; push</button></div>
+    </div>
+    <div>
+      <p class="eyebrow">Islands</p>
+      <h2>Every project grows an island.</h2>
+      <p class="sub">The more your agents build, the more the island grows. When work is ready, commit and push right from the island.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. YOUR DAY -->
+<section class="day" id="day">
+  <div class="wrap">
+    <p class="eyebrow">Your day</p>
+    <h2>A summary that rewards your calls.</h2>
+    <p class="sub">Real numbers, no XP. Pofyland notices the human part: how fast you answered when an agent was waiting.</p>
+    <div class="stats">
+      <div class="stat"><small>Active time</small><b data-n="5.4" data-s="h">0</b></div>
+      <div class="stat"><small>Tokens</small><b data-n="1.8" data-s="M">0</b></div>
+      <div class="stat"><small>Lines changed</small><b data-n="2140" data-s="">0</b></div>
+      <div class="stat"><small>Jobs done</small><b data-n="17" data-s="">0</b></div>
+      <div class="stat hi"><small>Median answer time</small><b data-n="38" data-s="s">0</b><em>Fast calls today</em></div>
+    </div>
+    <p class="fine center">Sample values for illustration.</p>
+  </div>
+</section>
+
+<!-- 8. PRIVACY -->
+<section class="privacy" id="privacy">
+  <div class="wrap narrow">
+    <p class="eyebrow">Privacy</p>
+    <h2>On your Mac. Your accounts. No extra credits.</h2>
+    <ul class="checks">
+      <li>Runs on your own Mac, using the agents you already pay for.</li>
+      <li>Your own accounts. We never ask for your keys.</li>
+      <li>Nothing goes to our servers. There is nothing to sign up for.</li>
+      <li>Open repo: read the code, the installer and the releases.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9. SOCIAL PROOF (placeholder) -->
+<section class="proof" id="proof">
+  <div class="wrap">
+    <div class="placeholder-tag">Placeholder · to be replaced</div>
+    <div class="proof-grid">
+      <a class="gh" href="https://github.com/konuksev/Pofyland"><small>GitHub stars</small><b>— ★</b><span>Live count comes later</span></a>
+      <blockquote><p>“Quote from the 5-user test goes here.”</p><cite>Name, role</cite></blockquote>
+      <blockquote><p>“Second quote goes here.”</p><cite>Name, role</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 10. STUDIO -->
+<section class="studio" id="studio">
+  <div class="wrap narrow center">
+    <p class="eyebrow">For creative teams</p>
+    <h2>Poflow Studio is coming.</h2>
+    <p class="sub">The same calm sea for design and content teams: shared agents, shared calls. Tell us you are interested.</p>
+    <a class="btn primary" href="mailto:hello@pofyland.com?subject=Poflow%20Studio%20waitlist">Join the waitlist</a>
+    <p class="fine">Placeholder: opens your mail app. No backend in v1.</p>
+  </div>
+</section>
+
+<!-- 11. FAQ + FOOTER -->
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <h2>Questions</h2>
+    <details><summary>What is Pofyland?</summary><p>A calm, always-on aquarium for your AI agents on the Mac. Each Claude Code, Codex or Antigravity session is a jellyfish called a Pofy.</p></details>
+    <details><summary>Does it cost extra credits?</summary><p>No. It runs on your Mac with your own accounts. Pofyland adds no usage of its own.</p></details>
+    <details><summary>Does my code leave my Mac?</summary><p>Pofyland does not send anything to our servers.</p></details>
+    <details><summary>How do I get notified on my phone?</summary><p>Open the Pofyland PWA on your phone and allow notifications. Pofys that need you send a Web Push.</p></details>
+    <details><summary>Which Macs are supported?</summary><p>Apple silicon and Intel. Install with the one-line command or the dmg from the latest release.</p></details>
+    <details><summary>Which agents work?</summary><p>Claude Code, Codex and Antigravity sessions, plus Ulak, our mail agent.</p></details>
+    <details><summary>Is it open?</summary><p>The repo, installer, wiki and releases are public on GitHub.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><svg class="logo"><use href="#pofy"/></svg>Pofyland</a>
+    <span>by <b>Poflow</b></span>
+    <span class="links"><a href="https://github.com/konuksev/Pofyland">GitHub</a><a href="https://github.com/konuksev/Pofyland/releases/latest">Releases</a><a href="https://github.com/konuksev/Pofyland/wiki">Wiki</a></span>
+    <span class="fine">© 2026 Poflow</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
