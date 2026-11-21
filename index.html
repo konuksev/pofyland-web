@@ -6,8 +6,7 @@
 <title>Pofyland — Your agents do the work. You make the calls.</title>
 <meta name="description" content="A calm, always-on aquarium for your AI agents on the Mac. Every Claude Code, Codex and Antigravity session becomes a Pofy. When one needs you, your phone buzzes.">
 <meta name="theme-color" content="#0d1a1d">
-<link rel="icon" href="engine/agent-claude.png" sizes="any">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230d1a1d'/%3E%3Cpath d='M50 14C28 14 16 36 14 58c0 6 2 10 8 10 4 0 6-2 8-4 4 4 8 4 12 0 4 4 8 4 12 0 4 4 8 4 12 0 2 2 4 4 8 4 6 0 8-4 8-10C84 36 72 14 50 14z' fill='%23f4fbfc'/%3E%3Crect x='37' y='40' width='8' height='14' rx='4' fill='%23090a0b'/%3E%3Crect x='55' y='40' width='8' height='14' rx='4' fill='%23090a0b'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="img/pofy-mark.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,10 +23,16 @@
   <a class="btn sm" href="https://github.com/konuksev/Pofyland/releases/latest">Download</a>
 </header>
 
-<!-- 1. HERO: the real Pofyland, running in the page (sample data) -->
+<!-- 1. HERO -->
 <section class="hero" id="top">
   <div class="sea" aria-hidden="true">
-    <iframe class="engine" id="hero-engine" src="engine/index.html" title="Pofyland, live sample" tabindex="-1"></iframe>
+    <div class="surf"></div>
+    <svg class="bed" id="hero-bed" preserveAspectRatio="xMidYMax slice"></svg>
+    <div class="swim" style="--x:60%;--y:12%;--w:clamp(60px,7vw,92px);--d:-11s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".4"></i><div class="cap"><b>Fix the failing test</b><span>Editing · 2 min</span></div></div>
+    <div class="swim" style="--x:66%;--y:48%;--w:clamp(52px,6vw,80px);--d:-37s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.6"></i><div class="cap"><b>Wire up the score screen</b><span>Running tests · 40 s</span></div></div>
+    <div class="swim" style="--x:58%;--y:66%;--w:clamp(44px,5vw,64px);--d:-71s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.2"></i><div class="cap"><b>Why is the 9:16 export broken?</b><span>Thinking · 13 s</span></div></div>
+    <div class="swim" style="--x:70%;--y:72%;--w:clamp(40px,4.4vw,56px);--d:-19s"><i class="pofy" data-ci="7" data-agent="mail" data-phase=".9"></i><div class="cap"><b>Invoice from the printer</b><span>Sorting · Ulak</span></div></div>
+    <div class="swim wait" style="--x:78%;--y:24%;--w:clamp(72px,8vw,104px)"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i><div class="cap"><b>Run the migration on staging?</b><span>Waiting for your OK · 1 min ···</span></div><span class="chip job"><b>Bash permission</b> Answer ›</span></div>
     <div class="sea-fade"></div>
   </div>
   <div class="wrap hero-copy">
@@ -44,7 +49,6 @@
     </button>
     <p class="fine">Apple silicon and Intel · v1.0.4 · Free, runs on your Mac</p>
   </div>
-  <p class="hero-note">↑ That is the real app, with sample data.</p>
 </section>
 
 <!-- 2. ONE LINE -->
@@ -71,14 +75,36 @@
       <div class="moment-stage" id="stage">
         <div class="mac">
           <div class="mac-bar"><i></i><i></i><i></i><span>Pofyland</span></div>
-          <iframe class="engine lazy" data-src="engine/index.html" title="Pofyland on the Mac" tabindex="-1"></iframe>
-          <div class="mac-dim"></div>
+          <div class="mac-sea">
+            <div class="surf"></div>
+            <svg class="bed" id="mac-bed" preserveAspectRatio="xMidYMax slice"></svg>
+            <div class="swim mini" style="--x:14%;--y:46%;--w:44px;--d:-9s"><i class="pofy" data-ci="2" data-agent="codex" data-phase="1.1"></i></div>
+            <div class="swim mini" style="--x:30%;--y:66%;--w:36px;--d:-50s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2"></i></div>
+            <div class="mpofy" id="mpofy"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i><div class="cap"><b>Apply the regex fix?</b><span id="mstate">Waiting for your OK · 0:12</span></div><span class="chip job"><b>Suggestion</b> Answer ›</span></div>
+            <div class="mac-dim"></div>
+          </div>
         </div>
         <div class="phone">
           <div class="phone-screen">
-            <iframe class="engine lazy" data-src="engine/index.html?touch=1" title="Pofyland on the phone" tabindex="-1"></iframe>
+            <div class="psea">
+              <div class="surf"></div>
+              <div class="swim mini" style="--x:60%;--y:30%;--w:40px;--d:-4s"><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i></div>
+            </div>
+            <div class="sheet" id="sheet">
+              <i class="grab"></i>
+              <div class="ans-top"><b class="ans-proj">Pofy</b><span class="ans-age">4 min</span><span class="ans-nav">‹ <em>1/4</em> › <u>Later</u></span></div>
+              <div class="ans-ask">Pofy Watch — hourly health check</div>
+              <div class="ans-head"><span>💬</span><b>Suggestion awaiting approval</b></div>
+              <div class="ans-q">life.test.ts is broken by a stale regex. Apply the regex fix?</div>
+              <div class="ans-list">
+                <button type="button" class="ans-item first" id="approve">Apply <kbd>1</kbd></button>
+                <button type="button" class="ans-item">Skip <kbd>2</kbd></button>
+                <button type="button" class="ans-item auto">✦ Let Pofy decide <small>Knows the context: picks the best one, says why</small><kbd>0</kbd></button>
+              </div>
+              <div class="ans-input"><span>Or type your own…</span><i class="send"></i></div>
+            </div>
             <div class="push" id="push">
-              <img src="engine/agent-claude.png" alt="" width="28" height="28">
+              <img src="img/agent-claude.png" alt="" width="28" height="28">
               <div><b>Pofy · hourly health check</b><span>life.test.ts is broken by a stale regex. Apply the regex fix?</span></div>
               <small>now</small>
             </div>
@@ -97,12 +123,13 @@
   <div class="wrap">
     <p class="eyebrow">The whole team</p>
     <h2>One sea for every agent.</h2>
-    <p class="sub">Claude Code, Codex, Antigravity and Ulak share the same water. Each session is a Pofy; the agent's icon sits in its head. You see who is working, who is waiting, who is done.</p>
-    <div class="tank">
-      <div class="tfish" style="--x:12%;--y:22%;--d:0s"><img src="img/pofy-a.svg" alt=""><img class="badge" src="engine/agent-claude.png" alt=""><span>Claude Code</span><small>Editing · 2 min</small></div>
-      <div class="tfish" style="--x:40%;--y:48%;--d:-7s"><img src="img/pofy-b.svg" alt=""><img class="badge" src="engine/agent-codex.png" alt=""><span>Codex</span><small>Running tests · 40 s</small></div>
-      <div class="tfish wait" style="--x:60%;--y:14%;--d:-3s"><span class="halo"></span><img src="img/pofy-c.svg" alt=""><img class="badge" src="engine/agent-antigravity.png" alt=""><span>Antigravity</span><small class="y">Waiting for you · 1 min</small></div>
-      <div class="tfish" style="--x:76%;--y:54%;--d:-12s"><img src="img/pofy-d.svg" alt=""><img class="badge" src="engine/agent-mail.png" alt=""><span>Ulak</span><small>Sorting your mail</small></div>
+    <p class="sub">Claude Code, Codex, Antigravity and Ulak share the same water. Each session is a Pofy, in its project's colour, with the agent's icon in its head. You see who is working, who is waiting, who is done.</p>
+    <div class="tank" aria-hidden="true">
+      <div class="surf"></div>
+      <div class="swim" style="--x:10%;--y:18%;--w:clamp(72px,9vw,110px);--d:-6s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3"></i><div class="name">Claude Code<small>Editing · 2 min</small></div></div>
+      <div class="swim" style="--x:36%;--y:46%;--w:clamp(72px,9vw,110px);--d:-28s"><i class="pofy" data-ci="0" data-agent="codex" data-phase="1.4"></i><div class="name">Codex<small>Running tests · 40 s</small></div></div>
+      <div class="swim wait" style="--x:60%;--y:14%;--w:clamp(72px,9vw,110px)"><span class="halo"></span><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.1"></i><div class="name">Antigravity<small class="y">Waiting for you · 1 min</small></div></div>
+      <div class="swim" style="--x:80%;--y:50%;--w:clamp(72px,9vw,110px);--d:-61s"><i class="pofy" data-ci="7" data-agent="mail" data-phase=".8"></i><div class="name">Ulak<small>Sorting your mail</small></div></div>
       <div class="sand"></div>
     </div>
     <ul class="proof3">
@@ -123,7 +150,7 @@
     </div>
     <div class="reader">
       <div class="reader-head">
-        <img class="reader-agent" src="engine/agent-claude.png" alt="">
+        <span class="reader-face"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3"></i></span>
         <div class="reader-who"><div class="reader-name">Pofy 1 · auth-refactor</div><div class="reader-sub"><b>Claude Code</b> · working · 14 min</div></div>
         <span class="pill-live">Screen</span>
       </div>
@@ -143,8 +170,14 @@
 <section class="islands" id="islands">
   <div class="wrap">
     <div class="split rev">
-      <div class="isl-stage">
-        <iframe class="engine lazy" data-src="engine/index.html" title="Islands" tabindex="-1"></iframe>
+      <div class="isl-stage" aria-hidden="true">
+        <div class="surf"></div>
+        <svg class="bed" id="isl-bed" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="swim mini" style="--x:40%;--y:22%;--w:46px;--d:-14s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".5"></i></div>
+        <div class="swim mini" style="--x:74%;--y:36%;--w:38px;--d:-44s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.9"></i></div>
+        <span class="sign" style="--x:23%"><b>web-app</b><small>220 commits</small></span>
+        <span class="sign" style="--x:55%"><b>api</b><small>90 commits</small></span>
+        <span class="sign" style="--x:83%"><b>docs</b><small>25 commits</small></span>
         <div class="tw-git">
           <div class="tw-gr ahead"><i></i><span><b>web-app · 3 changes</b><small>src/app.ts, src/auth.ts, README.md</small></span></div>
           <span class="btn tiny primary">Commit &amp; push</span>
@@ -239,6 +272,7 @@
   </div>
 </footer>
 
+<script src="pofy.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

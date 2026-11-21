@@ -1,4 +1,0 @@
-/* pofyland.com embed: hide the app's window chrome, keep the sea. */
-#hud-right, #more, #hint, #newp, #roadmap-pill, #srvwait { display: none !important; }
-#hud-left { display: none !important; }
-#tank { border-radius: 0 !important; box-shadow: none !important; }
