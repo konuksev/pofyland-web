@@ -11,6 +11,19 @@
 </head>
 <body>
 
+<!-- The whole page is one sea: surface at the top, seabed at the bottom. Far Pofys drift behind everything on parallax. -->
+<div class="deep" id="deep" aria-hidden="true">
+  <div class="far" id="far">
+    <div class="swim far1" style="--x:8%;--y:30vh;--w:34px;--d:-9s"><i class="pofy" data-ci="4" data-phase=".2"></i></div>
+    <div class="swim far1" style="--x:90%;--y:120vh;--w:28px;--d:-41s"><i class="pofy" data-ci="2" data-phase="1.3"></i></div>
+    <div class="swim far1" style="--x:16%;--y:210vh;--w:40px;--d:-77s"><i class="pofy" data-ci="7" data-phase="2.4"></i></div>
+    <div class="swim far1" style="--x:84%;--y:300vh;--w:30px;--d:-23s"><i class="pofy" data-ci="1" data-phase=".8"></i></div>
+    <div class="swim far1" style="--x:6%;--y:420vh;--w:36px;--d:-58s"><i class="pofy" data-ci="0" data-phase="1.9"></i></div>
+    <div class="swim far1" style="--x:92%;--y:520vh;--w:26px;--d:-13s"><i class="pofy" data-ci="4" data-phase="2.7"></i></div>
+  </div>
+  <div class="bubbles" id="bubbles"></div>
+</div>
+
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="img/pofy-mark.svg" alt="" width="26" height="26">Pofyland</a>
   <nav>
@@ -23,16 +36,15 @@
   <a class="btn sm" href="https://github.com/konuksev/Pofyland/releases/latest">Download</a>
 </header>
 
-<!-- 1. HERO -->
+<!-- 1. HERO: the surface -->
 <section class="hero" id="top">
   <div class="sea" aria-hidden="true">
     <div class="surf"></div>
     <svg class="bed" id="hero-bed" preserveAspectRatio="xMidYMax slice"></svg>
-    <div class="swim" style="--x:60%;--y:12%;--w:clamp(60px,7vw,92px);--d:-11s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".4"></i><div class="cap"><b>Fix the failing test</b><span>Editing · 2 min</span></div></div>
-    <div class="swim" style="--x:66%;--y:48%;--w:clamp(52px,6vw,80px);--d:-37s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.6"></i><div class="cap"><b>Wire up the score screen</b><span>Running tests · 40 s</span></div></div>
-    <div class="swim" style="--x:58%;--y:66%;--w:clamp(44px,5vw,64px);--d:-71s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.2"></i><div class="cap"><b>Why is the 9:16 export broken?</b><span>Thinking · 13 s</span></div></div>
-    <div class="swim" style="--x:70%;--y:72%;--w:clamp(40px,4.4vw,56px);--d:-19s"><i class="pofy" data-ci="7" data-agent="mail" data-phase=".9"></i><div class="cap"><b>Invoice from the printer</b><span>Sorting · Ulak</span></div></div>
-    <div class="swim wait" style="--x:78%;--y:24%;--w:clamp(72px,8vw,104px)"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i><div class="cap"><b>Run the migration on staging?</b><span>Waiting for your OK · 1 min ···</span></div><span class="chip job"><b>Bash permission</b> Answer ›</span></div>
+    <div class="swim near" style="--x:64%;--y:8%;--w:clamp(56px,6.4vw,84px);--d:-11s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".4"></i><div class="cap"><b>Fix the failing test</b><span>Editing · 2 min</span></div></div>
+    <div class="swim mid" style="--x:86%;--y:52%;--w:clamp(44px,5vw,66px);--d:-37s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.6"></i></div>
+    <div class="swim mid" style="--x:62%;--y:54%;--w:clamp(34px,3.6vw,46px);--d:-71s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.2"></i></div>
+    <div class="swim wait" style="--x:78%;--y:30%;--w:clamp(80px,9vw,116px)"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i><div class="cap"><b>Run the migration on staging?</b><span>Waiting for your OK · 1 min ···</span></div><span class="chip job"><b>Bash permission</b> Answer ›</span></div>
     <div class="sea-fade"></div>
   </div>
   <div class="wrap hero-copy">
@@ -49,10 +61,11 @@
     </button>
     <p class="fine">Apple silicon and Intel · v1.0.4 · Free, runs on your Mac</p>
   </div>
+  <a class="dive" href="#oneline" aria-label="Scroll down"><span>Dive in</span><i></i></a>
 </section>
 
 <!-- 2. ONE LINE -->
-<section class="oneline">
+<section class="oneline" id="oneline">
   <div class="wrap narrow">
     <h2 class="big reveal">Not a dashboard. Not a pet.<br><span class="dim">The place where your agents wait for your call.</span></h2>
   </div>
@@ -70,7 +83,7 @@
           <li><h3>You tap once.</h3><p>Read the ask in plain words. Approve, answer or reply.</p></li>
           <li><h3>It swims back to work.</h3><p>On the Mac too. <em>Every screen, the same sea.</em></p></li>
         </ol>
-        <div class="progress" aria-hidden="true"><i></i></div>
+        <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="moment-stage" id="stage">
         <div class="mac">
@@ -78,8 +91,8 @@
           <div class="mac-sea">
             <div class="surf"></div>
             <svg class="bed" id="mac-bed" preserveAspectRatio="xMidYMax slice"></svg>
-            <div class="swim mini" style="--x:14%;--y:46%;--w:44px;--d:-9s"><i class="pofy" data-ci="2" data-agent="codex" data-phase="1.1"></i></div>
-            <div class="swim mini" style="--x:30%;--y:66%;--w:36px;--d:-50s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2"></i></div>
+            <div class="swim mini" style="--x:12%;--y:40%;--w:52px;--d:-9s"><i class="pofy" data-ci="2" data-agent="codex" data-phase="1.1"></i></div>
+            <div class="swim mini" style="--x:30%;--y:62%;--w:40px;--d:-50s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2"></i></div>
             <div class="mpofy" id="mpofy"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i><div class="cap"><b>Apply the regex fix?</b><span id="mstate">Waiting for your OK · 0:12</span></div><span class="chip job"><b>Suggestion</b> Answer ›</span></div>
             <div class="mac-dim"></div>
           </div>
@@ -88,7 +101,7 @@
           <div class="phone-screen">
             <div class="psea">
               <div class="surf"></div>
-              <div class="swim mini" style="--x:60%;--y:30%;--w:40px;--d:-4s"><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i></div>
+              <div class="swim mini" style="--x:58%;--y:26%;--w:48px;--d:-4s"><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i></div>
             </div>
             <div class="sheet" id="sheet">
               <i class="grab"></i>
@@ -118,20 +131,21 @@
   </div>
 </section>
 
-<!-- 4. THE WHOLE TEAM -->
+<!-- 4. THE WHOLE TEAM: no box, the Pofys swim in the page -->
 <section class="team" id="team">
-  <div class="wrap">
+  <div class="wrap center">
     <p class="eyebrow">The whole team</p>
     <h2>One sea for every agent.</h2>
-    <p class="sub">Claude Code, Codex, Antigravity and Ulak share the same water. Each session is a Pofy, in its project's colour, with the agent's icon in its head. You see who is working, who is waiting, who is done.</p>
-    <div class="tank" aria-hidden="true">
-      <div class="surf"></div>
-      <div class="swim" style="--x:10%;--y:18%;--w:clamp(72px,9vw,110px);--d:-6s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3"></i><div class="name">Claude Code<small>Editing · 2 min</small></div></div>
-      <div class="swim" style="--x:36%;--y:46%;--w:clamp(72px,9vw,110px);--d:-28s"><i class="pofy" data-ci="0" data-agent="codex" data-phase="1.4"></i><div class="name">Codex<small>Running tests · 40 s</small></div></div>
-      <div class="swim wait" style="--x:60%;--y:14%;--w:clamp(72px,9vw,110px)"><span class="halo"></span><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.1"></i><div class="name">Antigravity<small class="y">Waiting for you · 1 min</small></div></div>
-      <div class="swim" style="--x:80%;--y:50%;--w:clamp(72px,9vw,110px);--d:-61s"><i class="pofy" data-ci="7" data-agent="mail" data-phase=".8"></i><div class="name">Ulak<small>Sorting your mail</small></div></div>
-      <div class="sand"></div>
-    </div>
+    <p class="sub">Claude Code, Codex, Antigravity and Ulak share the same water. Each session is a Pofy, in its project's colour, with the agent's icon in its head.</p>
+  </div>
+  <div class="team-sea" aria-hidden="true">
+    <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 34 C 32 22, 48 56, 64 28"/><path d="M64 28 C 72 46, 80 54, 86 60" class="q"/></svg>
+    <div class="swim" style="--x:10%;--y:10%;--w:clamp(80px,9vw,120px);--d:-6s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3"></i><div class="name">Claude Code<small>Editing · 2 min</small></div></div>
+    <div class="swim" style="--x:34%;--y:38%;--w:clamp(80px,9vw,120px);--d:-28s"><i class="pofy" data-ci="0" data-agent="codex" data-phase="1.4"></i><div class="name">Codex<small>Running tests · 40 s</small></div></div>
+    <div class="swim wait" style="--x:58%;--y:6%;--w:clamp(80px,9vw,120px)"><span class="halo"></span><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.1"></i><div class="name">Antigravity<small class="y">Waiting for you · 1 min</small></div></div>
+    <div class="swim" style="--x:80%;--y:40%;--w:clamp(80px,9vw,120px);--d:-61s"><i class="pofy" data-ci="7" data-agent="mail" data-phase=".8"></i><div class="name">Ulak<small>Sorting your mail</small></div></div>
+  </div>
+  <div class="wrap">
     <ul class="proof3">
       <li><b>Decisions in the world.</b> Answer inside the sea, or on your phone. Never in a buried terminal tab.</li>
       <li><b>One team.</b> Claude, Codex, Antigravity and Ulak side by side, each in its project's colour.</li>
@@ -152,7 +166,7 @@
       <div class="reader-head">
         <span class="reader-face"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3"></i></span>
         <div class="reader-who"><div class="reader-name">Pofy 1 · auth-refactor</div><div class="reader-sub"><b>Claude Code</b> · working · 14 min</div></div>
-        <span class="pill-live">Screen</span>
+        <span class="pill-live"><i></i>Live</span>
       </div>
       <ul class="feed" id="feed">
         <li><i></i>Reading <code>session.ts</code> to find where tokens expire</li>
@@ -166,38 +180,32 @@
   </div>
 </section>
 
-<!-- 6. ISLANDS -->
+<!-- 6. ISLANDS: the seabed, full width -->
 <section class="islands" id="islands">
-  <div class="wrap">
-    <div class="split rev">
-      <div class="isl-stage" aria-hidden="true">
-        <div class="surf"></div>
-        <svg class="bed" id="isl-bed" preserveAspectRatio="xMidYMax slice"></svg>
-        <div class="swim mini" style="--x:40%;--y:22%;--w:46px;--d:-14s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".5"></i></div>
-        <div class="swim mini" style="--x:74%;--y:36%;--w:38px;--d:-44s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.9"></i></div>
-        <span class="sign" style="--x:23%"><b>web-app</b><small>220 commits</small></span>
-        <span class="sign" style="--x:55%"><b>api</b><small>90 commits</small></span>
-        <span class="sign" style="--x:83%"><b>docs</b><small>25 commits</small></span>
-        <div class="tw-git">
-          <div class="tw-gr ahead"><i></i><span><b>web-app · 3 changes</b><small>src/app.ts, src/auth.ts, README.md</small></span></div>
-          <span class="btn tiny primary">Commit &amp; push</span>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow">Islands</p>
-        <h2>Every project grows an island.</h2>
-        <p class="sub">The coral is your repo: one branch per top folder, taller with every commit. The lit tip is the folder being edited right now. When work is ready, commit and push right from the island.</p>
-      </div>
+  <div class="wrap center">
+    <p class="eyebrow">Islands</p>
+    <h2>Every project grows an island.</h2>
+    <p class="sub">The coral is your repo: one branch per top folder, taller with every commit. The lit tip is the folder being edited right now. When work is ready, commit and push right from the island.</p>
+  </div>
+  <div class="isl-stage" aria-hidden="true">
+    <svg class="bed" id="isl-bed" preserveAspectRatio="xMidYMax slice"></svg>
+    <div class="swim mini" style="--x:30%;--y:8%;--w:52px;--d:-14s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".5"></i></div>
+    <div class="swim mini" style="--x:66%;--y:18%;--w:42px;--d:-44s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.9"></i></div>
+    <div class="tw-git">
+      <div class="tw-gr ahead"><i></i><span><b>web-app · 3 changes</b><small>src/app.ts, src/auth.ts, README.md</small></span></div>
+      <span class="btn tiny primary">Commit &amp; push</span>
     </div>
   </div>
 </section>
 
 <!-- 7. YOUR DAY -->
 <section class="day" id="day">
-  <div class="wrap">
-    <p class="eyebrow">Your day</p>
-    <h2>A summary that rewards your calls.</h2>
-    <p class="sub">Real numbers, no XP. Pofyland notices the human part: how fast you answered when a Pofy was waiting.</p>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Your day</p>
+      <h2>A summary that rewards your calls.</h2>
+      <p class="sub">Real numbers, no XP. Pofyland notices the human part: how fast you answered when a Pofy was waiting.</p>
+    </div>
     <div class="day-card">
       <div class="day-head"><span class="day-k">Today</span><span class="day-n">17 tasks</span><span class="day-n bad">1 problem</span><span class="day-spark" id="spark"></span></div>
       <div class="day-stats">
@@ -207,21 +215,21 @@
         <div class="day-stat ok"><b data-n="17" data-s="">0</b><span>Jobs done</span></div>
         <div class="day-stat gold"><b data-n="38" data-s=" s">0</b><span>Median answer time</span><small>Fast calls · 6-day streak</small></div>
       </div>
+      <p class="fine">Sample values.</p>
     </div>
-    <p class="fine center">Sample values.</p>
   </div>
 </section>
 
 <!-- 8. PRIVACY -->
 <section class="privacy" id="privacy">
-  <div class="wrap narrow">
+  <div class="wrap">
     <p class="eyebrow">Privacy</p>
-    <h2>On your Mac. Your accounts. No extra credits.</h2>
-    <ul class="checks">
-      <li>Runs on your own Mac, with the agents you already pay for.</li>
-      <li>Your own accounts. We never ask for your keys.</li>
-      <li>Nothing goes to our servers. There is nothing to sign up for.</li>
-      <li>Open repo: read the code, the installer and the releases.</li>
+    <h2>On your Mac. Your accounts.<br>No extra credits.</h2>
+    <ul class="tiles">
+      <li><i>⌘</i><b>Runs on your Mac</b>With the agents you already pay for. Nothing to host.</li>
+      <li><i>⚿</i><b>Your own accounts</b>We never ask for your keys.</li>
+      <li><i>◌</i><b>No servers of ours</b>Nothing leaves your machine. Nothing to sign up for.</li>
+      <li><i>⌥</i><b>Open repo</b>Read the code, the installer and the releases.</li>
     </ul>
   </div>
 </section>
@@ -270,6 +278,7 @@
     <span class="links"><a href="https://github.com/konuksev/Pofyland">GitHub</a><a href="https://github.com/konuksev/Pofyland/releases/latest">Releases</a><a href="https://github.com/konuksev/Pofyland/wiki">Wiki</a></span>
     <span class="fine">© 2026 Poflow</span>
   </div>
+  <svg class="bed foot-bed" id="foot-bed" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </footer>
 
 <script src="pofy.js"></script>
