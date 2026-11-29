@@ -160,17 +160,13 @@
 // ---- waitlist ----
 ;(() => {
   const f = document.getElementById('wl'); if (!f) return
-  const API = 'https://pofyland-waitlist.WORKERS_SUBDOMAIN.workers.dev/join'
+  const API = 'https://pofyland-waitlist.poflow.workers.dev/join'
   const msg = document.getElementById('wl-msg')
   const say = (t, c) => { msg.textContent = t; msg.className = 'wl-msg ' + (c || '') }
   f.addEventListener('submit', async e => {
     e.preventDefault()
     const email = f.email.value.trim()
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('That email doesn’t look right.', 'err')
-    if (API.includes('WORKERS_SUBDOMAIN')) { // list backend not deployed yet: fall back to an email
-      location.href = 'mailto:huseyin@poflow.studio?subject=' + encodeURIComponent('Pofyland waitlist' + (f.team.checked ? ' (team)' : '')) + '&body=' + encodeURIComponent('Please add ' + email + ' to the Pofyland waitlist.')
-      return say('Your mail app should open with the request ready to send.', 'ok')
-    }
     const btn = f.querySelector('button'); btn.disabled = true; say('Joining…')
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' },
