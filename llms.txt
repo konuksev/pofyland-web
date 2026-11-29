@@ -1,0 +1,38 @@
+# Pofyland
+
+> Pofyland is a free macOS app that shows your AI coding agent sessions (Claude Code, Codex, Antigravity) as live jellyfish called Pofys in a calm aquarium. When an agent needs your approval or an answer, its Pofy swims to the glass and your phone gets a Web Push, so you can approve, answer or reply without digging through terminal tabs. It runs locally on your Mac with your own accounts.
+
+Pofyland is made by Poflow (https://poflow.studio), a creative technology studio in Istanbul.
+
+- Website: https://pofyland.com
+- Source, installer, wiki: https://github.com/konuksev/Pofyland
+- Download (latest release, dmg): https://github.com/konuksev/Pofyland/releases/latest
+- Install: `curl -fsSL https://raw.githubusercontent.com/konuksev/Pofyland/main/install.sh | sh`
+- Price: free
+- Platform: macOS 13 or later, Apple silicon and Intel
+- Languages: English and Turkish
+
+## What it does
+
+- Every agent session becomes a Pofy, coloured by project, with the agent's icon in its head.
+- Sessions waiting on you (permission prompts, questions, plan approvals) come to the glass and send a Web Push to your phone (PWA). Approve, answer or reply from the phone or the Mac.
+- Finished jobs come back as a result card: files changed, lines added and removed, tests passed or failed, the commit made, and a suggested decision (accept or send back). Commit and push from the card.
+- Pofy's screen: a plain-language live view of what an agent is reading, editing and running.
+- Costumes show what a Pofy is doing (reading, running a command, testing, editing, waiting).
+- Projects grow as islands; the coral reflects the repo's folders and commits.
+- "While you were away" card: what finished, what failed, what is waiting, most important first.
+- Progress rewards the human's calls (fast answers, accepted work, plans approved first time), not agent output.
+- Works with Claude Code out of the box; Codex, Antigravity and Ulak (a mail agent) are one switch away.
+
+## Privacy
+
+- Code, prompts, file paths and project names never leave the Mac.
+- No API keys requested; it uses the agents and accounts you already have. No extra credits.
+- Only an anonymous usage count (random install ID, app version, daily counts) is sent; one switch turns it off.
+- The phone talks directly to the Mac (same Wi-Fi or Tailscale); no cloud in between.
+
+## FAQ
+
+- Does it cost extra credits? No. It adds no usage of its own.
+- Which Macs? Apple silicon and Intel, macOS 13+. The dmg is not notarized yet: right-click and choose Open the first time.
+- Is it open? The repo, installer, wiki and releases are public on GitHub.

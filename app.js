@@ -27,10 +27,6 @@
       { cx: 180, ha: 80, ci: 2, kind: 'lighthouse', commits: 40, lines: 7820, dirs: [['app', 4200], ['components', 2600], ['content', 900]] },
       { cx: 560, ha: 110, ci: 0, kind: 'castle', commits: 120, lines: 30000, dirs: [['src', 16000], ['lib', 8000], ['tests', 4000], ['docs', 2000]], hot: 'src' },
     ] },
-    'foot-bed': { w: 1400, h: 260, pad: 0, islands: [
-      { cx: 120, ha: 50, ci: 4, kind: 'temple', commits: 10, lines: 3000, dirs: [['src', 2000], ['docs', 800]] },
-      { cx: 1290, ha: 60, ci: 2, kind: 'lighthouse', commits: 20, lines: 5000, dirs: [['app', 3000], ['content', 1200], ['public', 400]] },
-    ] },
     'isl-bed': { w: 1400, h: 460, pad: 30, islands: [
       { cx: 350, ha: 150, ci: 0, kind: 'castle', commits: 220, lines: 38500, label: 'web-app', dirs: [['src', 18200], ['assets', 9400], ['levels', 6100], ['shaders', 2300], ['tests', 1800]], hot: 'src', lit: true },
       { cx: 700, ha: 110, ci: 7, kind: 'workshop', commits: 90, lines: 30000, label: 'api', dirs: [['menubar', 16000], ['video', 7000], ['plugin', 5000], ['docs', 1000]], hot: 'menubar' },
@@ -41,7 +37,7 @@
     const el = document.getElementById(id); if (!el) continue
     b.id = id
     el.setAttribute('viewBox', `0 0 ${b.w} ${b.h}`)
-    const hz = b.h * (b.id === 'foot-bed' ? 0.2 : 0.56)
+    const hz = b.h * 0.56
     el.innerHTML = `<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2224" stop-opacity="0"/><stop offset=".25" stop-color="#14292b"/><stop offset="1" stop-color="#1f3b3c"/></linearGradient></defs>` +
       `<path d="M0 ${hz}H${b.w}V${b.h}H0Z" fill="url(#${id}-g)"/>` +
       Array.from({ length: 14 }, (_, i) => { const x = (i * 97) % b.w, y = hz + 20 + ((i * 53) % (b.h - hz - 60)), len = 50 + (i * 17) % 60; return `<path d="M${x - len / 2} ${y}q${len / 4} -2.2 ${len / 2} 0t${len / 2} 0" stroke="#4f8580" stroke-opacity=".1" stroke-width="1.2" fill="none"/>` }).join('') +
@@ -85,8 +81,16 @@
     })
   }, { threshold: .4 }).observe($('.day-stats'))
 
+  // The result card: Accept → ship row; Send back → note; Push → done
+  const rc = $('#rcard')
+  if (rc) {
+    $('#raccept').addEventListener('click', () => rc.classList.add('accepted'))
+    $('#rback').addEventListener('click', () => { rc.classList.add('back'); $('.r-sug', rc).innerHTML = '↩ Sent back · the Pofy reverts its own changes' })
+    $('#rpush').addEventListener('click', e => { rc.classList.add('pushed'); e.target.textContent = '✓ Pushed to GitHub' })
+  }
+
   // The moment: continuous scroll progress → stage variables + four beats
-  const sec = $('#moment'), stage = $('#stage'), steps = $$('#steps li'), mac = $('.mac'), mstate = $('#mstate')
+  const sec = $('#moment'), stage = $('#stage'), steps = $$('#steps li'), mac = $('.mac'), mstate = $('#mstate'), mtitle = $('.mpofy .cap b')
   const push = $('#push'), tap = $('#tap'), done = $('#done'), dots = $$('#dots i')
   const lerp = (a, b, t) => a + (b - a) * Math.min(1, Math.max(0, t))
   const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)))
@@ -102,13 +106,19 @@
     done.classList.toggle('show', i === 3)
     mac.classList.toggle('done', i === 3)
     mstate.textContent = i === 3 ? 'Working · applying the fix' : 'Waiting for your OK · 0:12'
+    mtitle.textContent = i === 3 ? 'Applying the regex fix' : 'Apply the regex fix?'
   }
+  const phone = $('.phone')
   function apply(p) {
     sec.style.setProperty('--p', p.toFixed(4))
-    stage.style.setProperty('--ph-in', ramp(p, .18, .32).toFixed(3))
-    stage.style.setProperty('--mac-back', (ramp(p, .22, .34) * (1 - ramp(p, .74, .86))).toFixed(3))
+    // 1 waits on the Mac → 2 Mac steps aside, phone slides in → 3 answer sheet → 4 both screens back to work
+    const split = ramp(p, .2, .3)
+    stage.style.setProperty('--split', split.toFixed(3))
+    stage.style.setProperty('--ph-in', ramp(p, .22, .32).toFixed(3))
+    stage.style.setProperty('--focus-ph', (ramp(p, .24, .32) * (1 - ramp(p, .76, .84))).toFixed(3))
     stage.style.setProperty('--go', (ramp(p, .02, .14) * (1 - ramp(p, .78, .9))).toFixed(3))
-    stage.style.setProperty('--sh', (1 - ramp(p, .8, .9)).toFixed(3))
+    stage.style.setProperty('--sh', (ramp(p, .5, .58) * (1 - ramp(p, .78, .86))).toFixed(3))
+    phone.classList.toggle('waiting', p < .76)
     setBeat(p < .2 ? 0 : p < .5 ? 1 : p < .76 ? 2 : 3)
   }
   function measure() {

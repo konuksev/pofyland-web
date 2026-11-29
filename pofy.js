@@ -88,6 +88,19 @@
   })()
 
   let uid = 0
+  // Costume (on the bell, at the origin like the app's accSvg) and a held tool at the right tentacle's tip, swaying gently.
+  const HELD = new Set(['ham', 'mag', 'tub', 'pen'])
+  function wearSvg(list, bPh) {
+    const W = window.PofyWear
+    if (!list || !list.length || !W) return ''
+    return list.map(k => {
+      const body = W[k]; if (!body) return ''
+      if (!HELD.has(k)) return `<g>${body}</g>`
+      const g = W.GRIP[k] || [0, 0], big = W.BIG[k] || 1
+      return `<g transform="translate(84 92)"><g><animateTransform attributeName="transform" type="rotate" values="-8;4;-8" dur="${PERIOD * 2}s" begin="${bPh}" repeatCount="indefinite"/>` +
+        `<g transform="scale(${big * 1.15})"><g transform="translate(${-g[0]} ${-g[1]})">${body}</g></g></g></g>`
+    }).join('')
+  }
   /** Pofy SVG in the app's local 0..100 units. opts: fill, agent (claude|codex|antigravity|mail), phase (s), happy, img base. */
   function pofySvg(opts = {}) {
     const fill = opts.fill || '#fff', ph = opts.phase ?? Math.random() * PERIOD, rt = opts.rt ?? Math.random() * LOOP
@@ -107,7 +120,7 @@
       `<g transform="translate(0 39) scale(3.125)" fill="none" stroke="${fill}" stroke-linecap="round">${tent}</g>` +
       `<path fill="${fill}" d="${bell[0]}"><animate attributeName="d" values="${bell.join(';')}" dur="${PERIOD}s" begin="${bPh}" repeatCount="indefinite"/></path>${badge}` +
       `<g><animateTransform attributeName="transform" type="translate" values="${glance.values}" keyTimes="${glance.keyTimes}" dur="${LOOP}s" begin="${bLoop}" repeatCount="indefinite"/>${eye(35.417, fL)}${eye(64.583, fR)}</g>` +
-      '</g></svg>'
+      wearSvg(opts.wear, bPh) + '</g></svg>'
   }
 
   // Island colours (aqua-reefs.ts CORAL) and the Pofy body tint (fillOf = shade(CORAL[i][0], .18)).
@@ -213,7 +226,7 @@
   function mountAll(root = document) {
     root.querySelectorAll('.pofy:not([data-ready])').forEach(el => {
       const ci = el.dataset.ci, fill = el.dataset.fill || (ci != null ? fillOf(+ci) : '#fff')
-      el.innerHTML = pofySvg({ fill, agent: el.dataset.agent || null, phase: el.dataset.phase != null ? +el.dataset.phase : undefined, rt: el.dataset.rt != null ? +el.dataset.rt : undefined, happy: 'happy' in el.dataset })
+      el.innerHTML = pofySvg({ fill, agent: el.dataset.agent || null, phase: el.dataset.phase != null ? +el.dataset.phase : undefined, rt: el.dataset.rt != null ? +el.dataset.rt : undefined, happy: 'happy' in el.dataset, wear: el.dataset.wear ? el.dataset.wear.split(',') : null })
       el.dataset.ready = '1'
     })
     root.querySelectorAll('.surf:not([data-ready])').forEach(el => { el.innerHTML = surfSvg(); el.dataset.ready = '1' })

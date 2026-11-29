@@ -6,8 +6,39 @@
 <title>Pofyland — Your agents do the work. You make the calls.</title>
 <meta name="description" content="A calm, always-on aquarium for your AI agents on the Mac. Every Claude Code, Codex and Antigravity session becomes a Pofy. When one needs you, your phone buzzes.">
 <meta name="theme-color" content="#0d1a1d">
+<link rel="canonical" href="https://pofyland.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pofyland">
+<meta property="og:url" content="https://pofyland.com/">
+<meta property="og:title" content="Pofyland — Your agents do the work. You make the calls.">
+<meta property="og:description" content="A calm, always-on aquarium for your AI agents on the Mac. Every Claude Code, Codex and Antigravity session becomes a Pofy. When one needs you, your phone buzzes.">
+<meta property="og:image" content="https://pofyland.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pofyland: AI agent sessions as jellyfish in a calm sea on your Mac">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@pofyland">
+<meta name="twitter:image" content="https://pofyland.com/img/og.png">
 <link rel="icon" type="image/svg+xml" href="img/pofy-mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://pofyland.com/#app","name":"Pofyland","url":"https://pofyland.com/","description":"A free macOS app that shows Claude Code, Codex and Antigravity agent sessions as live jellyfish in a calm aquarium. Sessions waiting on you send a push to your phone so you can approve or answer from anywhere. Runs locally with your own accounts.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 13 or later","softwareVersion":"1.0.4","downloadUrl":"https://github.com/konuksev/Pofyland/releases/latest","installUrl":"https://github.com/konuksev/Pofyland/releases/latest","image":"https://pofyland.com/img/og.png","inLanguage":["en","tr"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://poflow.studio/#organization"},"sameAs":["https://github.com/konuksev/Pofyland","https://x.com/pofyland"]},
+{"@type":"Organization","@id":"https://poflow.studio/#organization","name":"Poflow","url":"https://poflow.studio/"},
+{"@type":"WebSite","@id":"https://pofyland.com/#website","name":"Pofyland","url":"https://pofyland.com/","publisher":{"@id":"https://poflow.studio/#organization"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Pofyland?","acceptedAnswer":{"@type":"Answer","text":"A calm, always-on aquarium for your AI agents on the Mac. Each Claude Code, Codex or Antigravity session is a jellyfish called a Pofy."}},
+{"@type":"Question","name":"Does it cost extra credits?","acceptedAnswer":{"@type":"Answer","text":"No. It runs on your Mac with your own accounts. Pofyland adds no usage of its own."}},
+{"@type":"Question","name":"Does my code leave my Mac?","acceptedAnswer":{"@type":"Answer","text":"No. Your code, prompts, file paths and project names stay on your Mac. Pofyland sends only an anonymous count (a random install ID, the app version and daily numbers), and one switch turns it off."}},
+{"@type":"Question","name":"How do I get notified on my phone?","acceptedAnswer":{"@type":"Answer","text":"Scan the QR code in the setup wizard, add Pofyland to your home screen and allow notifications. Pofys that need you send a Web Push. Your phone talks straight to your Mac over the same Wi-Fi or Tailscale."}},
+{"@type":"Question","name":"Which Macs are supported?","acceptedAnswer":{"@type":"Answer","text":"Apple silicon and Intel, macOS 13 or later."}},
+{"@type":"Question","name":"Which agents work?","acceptedAnswer":{"@type":"Answer","text":"Claude Code out of the box. Codex, Antigravity and Ulak, a mail agent, are one switch away in settings."}},
+{"@type":"Question","name":"Is it open?","acceptedAnswer":{"@type":"Answer","text":"The repo, installer, wiki and releases are public on GitHub."}}
+]}
+]}
+</script>
+<link rel="stylesheet" href="style.css?v=202611221341">
 </head>
 <body>
 
@@ -28,23 +59,24 @@
   <a class="brand" href="#top"><img src="img/pofy-mark.svg" alt="" width="26" height="26">Pofyland</a>
   <nav>
     <a href="#moment">The moment</a>
+    <a href="#result">Results</a>
     <a href="#team">The team</a>
-    <a href="#islands">Islands</a>
     <a href="#privacy">Privacy</a>
+    <a href="#start">Get started</a>
     <a href="#faq">FAQ</a>
   </nav>
   <a class="btn sm" href="https://github.com/konuksev/Pofyland/releases/latest">Download</a>
 </header>
 
-<!-- 1. HERO: the surface -->
+<!-- HERO: the surface -->
 <section class="hero" id="top">
   <div class="sea" aria-hidden="true">
     <div class="surf"></div>
     <svg class="bed" id="hero-bed" preserveAspectRatio="xMidYMax slice"></svg>
-    <div class="swim near" style="--x:64%;--y:8%;--w:clamp(56px,6.4vw,84px);--d:-11s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".4"></i><div class="cap"><b>Fix the failing test</b><span>Editing · 2 min</span></div></div>
-    <div class="swim mid" style="--x:86%;--y:52%;--w:clamp(44px,5vw,66px);--d:-37s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.6"></i></div>
-    <div class="swim mid" style="--x:62%;--y:54%;--w:clamp(34px,3.6vw,46px);--d:-71s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.2"></i></div>
-    <div class="swim wait" style="--x:78%;--y:30%;--w:clamp(80px,9vw,116px)"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i><div class="cap"><b>Run the migration on staging?</b><span>Waiting for your OK · 1 min ···</span></div><span class="chip job"><b>Bash permission</b> Answer ›</span></div>
+    <div class="swim near" style="--x:64%;--y:8%;--w:clamp(56px,6.4vw,84px);--d:-11s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".4" data-wear="brt,pen"></i><div class="cap"><b>Fix the failing test</b><span>Editing · 2 min</span></div></div>
+    <div class="swim mid" style="--x:86%;--y:52%;--w:clamp(44px,5vw,66px);--d:-37s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.6" data-wear="lgg,tub"></i></div>
+    <div class="swim mid" style="--x:62%;--y:54%;--w:clamp(34px,3.6vw,46px);--d:-71s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.2" data-wear="drs,pip,mag"></i></div>
+    <div class="swim wait" style="--x:78%;--y:30%;--w:clamp(80px,9vw,116px)"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0" data-wear="blh"></i><div class="cap"><b>Run the migration on staging?</b><span>Waiting for your OK · 1 min ···</span></div><span class="chip job"><b>Bash permission</b> Answer ›</span></div>
     <div class="sea-fade"></div>
   </div>
   <div class="wrap hero-copy">
@@ -61,17 +93,41 @@
     </button>
     <p class="fine">Apple silicon and Intel · v1.0.4 · Free, runs on your Mac</p>
   </div>
-  <a class="dive" href="#oneline" aria-label="Scroll down"><span>Dive in</span><i></i></a>
+  <a class="dive" href="#chaos" aria-label="Scroll down"><span>Dive in</span><i></i></a>
 </section>
 
-<!-- 2. ONE LINE -->
-<section class="oneline" id="oneline">
-  <div class="wrap narrow">
-    <h2 class="big reveal">Not a dashboard. Not a pet.<br><span class="dim">The place where your agents wait for your call.</span></h2>
+<!-- THE CHAOS (scroll-driven, from the kaos video): one terminal becomes a dozen; then they flow into the sea -->
+<section class="chaos" id="chaos" aria-label="Too many terminals">
+  <div class="chaos-sticky">
+    <div class="cbg" id="cbg" aria-hidden="true"></div>
+    <div class="csea" id="csea" aria-hidden="true">
+      <div class="cfish" style="--x:16%;--y:26%;--w:clamp(46px,5vw,70px)"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3" data-wear="brt,pen"></i></div>
+      <div class="cfish" style="--x:34%;--y:62%;--w:clamp(40px,4.4vw,60px)"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.2" data-wear="hdh,ham"></i></div>
+      <div class="cfish" style="--x:52%;--y:34%;--w:clamp(40px,4.4vw,60px)"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.1" data-wear="pth"></i></div>
+      <div class="cfish wait" style="--x:68%;--y:56%;--w:clamp(64px,7vw,96px)"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0" data-wear="blh"></i><div class="cap"><b>Run the deploy on staging?</b><span>Waiting for your OK · 3 min</span></div></div>
+      <div class="cfish" style="--x:84%;--y:24%;--w:clamp(40px,4.4vw,60px)"><i class="pofy" data-ci="7" data-agent="codex" data-phase=".8" data-wear="lgg,tub"></i></div>
+      <div class="cfish" style="--x:24%;--y:80%;--w:clamp(36px,3.8vw,52px)"><i class="pofy" data-ci="3" data-agent="claude" data-phase="1.7" data-wear="drs,pip,mag"></i></div>
+      <div class="cfish" style="--x:88%;--y:78%;--w:clamp(36px,3.8vw,52px)"><i class="pofy" data-ci="6" data-agent="antigravity" data-phase="2.5" data-wear="lrl,brd"></i></div>
+    </div>
+    <div class="desk" id="desk" aria-hidden="true"><div id="wins"></div></div>
+    <div class="cnotes" id="cnotes" aria-hidden="true"></div>
+    <div class="ccap" id="ccapbox"><span id="ccap">It starts with one agent.</span></div>
+    <ol class="sr-only">
+      <li>It starts with one agent.</li><li>Then a second. And a third.</li><li>Then a dozen terminals.</li>
+      <li>Which one is waiting for you? A permission prompt sits unanswered in a buried terminal tab.</li><li>There’s a calmer way.</li>
+    </ol>
   </div>
 </section>
 
-<!-- 3. THE MOMENT (scroll-driven, continuous) -->
+<!-- ONE LINE -->
+<section class="oneline" id="oneline">
+  <div class="wrap narrow">
+    <h2 class="big reveal">Not a dashboard. Not a pet.<br><span class="dim">The place where your agents wait for your call.</span></h2>
+    <p class="sub reveal center-sub">The real cost of running five agents isn’t tokens. It’s waiting: a prompt that sat for twenty minutes in a tab you never looked at.</p>
+  </div>
+</section>
+
+<!-- THE MOMENT (scroll-driven, continuous) -->
 <section class="moment" id="moment">
   <div class="sticky">
     <div class="wrap moment-grid">
@@ -79,7 +135,7 @@
         <p class="eyebrow">The moment</p>
         <ol class="steps" id="steps">
           <li><h3>A Pofy waits.</h3><p>Your agent hit a question. It swims to the glass and its ring starts to breathe.</p></li>
-          <li><h3>Your phone buzzes.</h3><p>Web Push to the Pofyland PWA. No terminal, no desk.</p></li>
+          <li><h3>Your phone buzzes.</h3><p>Web Push to the Pofyland app on your phone. No terminal to dig through.</p></li>
           <li><h3>You tap once.</h3><p>Read the ask in plain words. Approve, answer or reply.</p></li>
           <li><h3>It swims back to work.</h3><p>On the Mac too. <em>Every screen, the same sea.</em></p></li>
         </ol>
@@ -91,9 +147,9 @@
           <div class="mac-sea">
             <div class="surf"></div>
             <svg class="bed" id="mac-bed" preserveAspectRatio="xMidYMax slice"></svg>
-            <div class="swim mini" style="--x:12%;--y:40%;--w:52px;--d:-9s"><i class="pofy" data-ci="2" data-agent="codex" data-phase="1.1"></i></div>
-            <div class="swim mini" style="--x:30%;--y:62%;--w:40px;--d:-50s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2"></i></div>
-            <div class="mpofy" id="mpofy"><span class="halo"></span><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i><div class="cap"><b>Apply the regex fix?</b><span id="mstate">Waiting for your OK · 0:12</span></div><span class="chip job"><b>Suggestion</b> Answer ›</span></div>
+            <div class="swim mini" style="--x:12%;--y:40%;--w:52px;--d:-9s"><i class="pofy" data-ci="2" data-agent="codex" data-phase="1.1" data-wear="hdh,ham"></i></div>
+            <div class="swim mini" style="--x:30%;--y:62%;--w:40px;--d:-50s"><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2" data-wear="brt"></i></div>
+            <div class="mpofy" id="mpofy"><span class="halo"></span><i class="pofy wwait" data-ci="0" data-agent="claude" data-phase="0" data-wear="rgl"></i><i class="pofy wwork" data-ci="0" data-agent="claude" data-phase="0" data-wear="brt,pen"></i><div class="cap"><b>Apply the regex fix?</b><span id="mstate">Waiting for your OK · 0:12</span></div><span class="chip job"><b>Suggestion</b> Answer ›</span></div>
             <div class="mac-dim"></div>
           </div>
         </div>
@@ -101,7 +157,8 @@
           <div class="phone-screen">
             <div class="psea">
               <div class="surf"></div>
-              <div class="swim mini" style="--x:58%;--y:26%;--w:48px;--d:-4s"><i class="pofy" data-ci="0" data-agent="claude" data-phase="0"></i></div>
+              <div class="swim mini pw" style="--x:40%;--y:30%;--w:56px;--d:-4s"><span class="halo"></span><i class="pofy wwait" data-ci="0" data-agent="claude" data-phase="0" data-wear="rgl"></i><i class="pofy wwork" data-ci="0" data-agent="claude" data-phase="0" data-wear="brt,pen"></i></div>
+              <div class="swim mini" style="--x:14%;--y:58%;--w:36px;--d:-30s"><i class="pofy" data-ci="2" data-agent="codex" data-phase="1.4" data-wear="hdh,ham"></i></div>
             </div>
             <div class="sheet" id="sheet">
               <i class="grab"></i>
@@ -122,7 +179,7 @@
               <small>now</small>
             </div>
             <div class="tap" id="tap"></div>
-            <div class="done" id="done"><b>Sent ✓</b><span>Pofy is back at work</span></div>
+            <div class="sent" id="done"><b>Sent ✓</b><span>Pofy is back at work</span></div>
           </div>
           <div class="notch"></div>
         </div>
@@ -131,7 +188,49 @@
   </div>
 </section>
 
-<!-- 4. THE WHOLE TEAM: no box, the Pofys swim in the page -->
+<!-- THE RESULT: decisions move from tool permissions to accepting the work -->
+<section class="result" id="result">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">The result</p>
+      <h2>When the work is done, you make the call.</h2>
+      <p class="sub">Auto mode lets most actions through on their own. The call that matters is the last one: is this good? Every finished job comes back with its evidence and a suggested decision. Accept with one tap, or send it back.</p>
+      <ul class="ticks">
+        <li>What changed, file by file, lines added and removed</li>
+        <li>Tests passed or failed, the commit it made</li>
+        <li>Then ship it: commit and push from the same card</li>
+      </ul>
+    </div>
+    <div class="reader rcard" id="rcard">
+      <div class="reader-head">
+        <span class="reader-face"><i class="pofy" data-ci="1" data-agent="claude" data-phase="1.1" data-happy></i></span>
+        <div class="reader-who"><div class="reader-name">Pofy 2 · checkout</div><div class="reader-sub"><b>Claude Code</b> · finished · 6 min</div></div>
+      </div>
+      <div class="r-body">
+        <div class="r-top"><b>Result</b><span>3 files · <em class="add">+84</em> <em class="del">−21</em></span></div>
+        <p class="r-what">Moved the coupon check into the cart, so totals update before checkout.</p>
+        <ul class="r-ev">
+          <li><span class="r-ic">✏️</span><div>Changed 3 files
+            <div class="r-files">
+              <span><code>cart.ts</code><i style="--a:52;--d:9"></i><em class="add">+52</em> <em class="del">−9</em></span>
+              <span><code>checkout.tsx</code><i style="--a:27;--d:12"></i><em class="add">+27</em> <em class="del">−12</em></span>
+              <span><code>coupon.test.ts</code><i style="--a:5;--d:0"></i><em class="add">+5</em> <em class="del">−0</em></span>
+            </div></div></li>
+          <li><span class="r-ic ok">✓</span><div>Tests passed <small>42 tests</small></div></li>
+          <li><span class="r-ic ok">◉</span><div>Committed <small>“Apply coupons in the cart”</small></div></li>
+          <li class="r-auto"><span class="r-ic">◌</span><div>Auto · 12 actions went through on their own · asked you once</div></li>
+        </ul>
+      </div>
+      <div class="r-decide" id="rdecide">
+        <span class="r-sug">Suggested: <b>accept</b> · tests passed</span>
+        <span class="r-btns"><button type="button" class="btn tiny primary" id="raccept">Accept</button><button type="button" class="btn tiny" id="rback">Send back</button></span>
+      </div>
+      <div class="r-ship" id="rship"><span>✓ You accepted</span><button type="button" class="btn tiny primary" id="rpush">1 commit · Push to GitHub</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE WHOLE TEAM: no box, the Pofys swim in the page -->
 <section class="team" id="team">
   <div class="wrap center">
     <p class="eyebrow">The whole team</p>
@@ -140,10 +239,10 @@
   </div>
   <div class="team-sea" aria-hidden="true">
     <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 34 C 32 22, 48 56, 64 28"/><path d="M64 28 C 72 46, 80 54, 86 60" class="q"/></svg>
-    <div class="swim" style="--x:10%;--y:10%;--w:clamp(80px,9vw,120px);--d:-6s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3"></i><div class="name">Claude Code<small>Editing · 2 min</small></div></div>
-    <div class="swim" style="--x:34%;--y:38%;--w:clamp(80px,9vw,120px);--d:-28s"><i class="pofy" data-ci="0" data-agent="codex" data-phase="1.4"></i><div class="name">Codex<small>Running tests · 40 s</small></div></div>
-    <div class="swim wait" style="--x:58%;--y:6%;--w:clamp(80px,9vw,120px)"><span class="halo"></span><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.1"></i><div class="name">Antigravity<small class="y">Waiting for you · 1 min</small></div></div>
-    <div class="swim" style="--x:80%;--y:40%;--w:clamp(80px,9vw,120px);--d:-61s"><i class="pofy" data-ci="7" data-agent="mail" data-phase=".8"></i><div class="name">Ulak<small>Sorting your mail</small></div></div>
+    <div class="swim" style="--x:10%;--y:10%;--w:clamp(80px,9vw,120px);--d:-6s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3" data-wear="brt,pen"></i><div class="name">Claude Code<small>Editing · 2 min</small></div></div>
+    <div class="swim" style="--x:34%;--y:38%;--w:clamp(80px,9vw,120px);--d:-28s"><i class="pofy" data-ci="0" data-agent="codex" data-phase="1.4" data-wear="lgg,tub"></i><div class="name">Codex<small>Running tests · 40 s</small></div></div>
+    <div class="swim wait" style="--x:58%;--y:6%;--w:clamp(80px,9vw,120px)"><span class="halo"></span><i class="pofy" data-ci="4" data-agent="antigravity" data-phase="2.1" data-wear="blh"></i><div class="name">Antigravity<small class="y">Waiting for you · 1 min</small></div></div>
+    <div class="swim" style="--x:80%;--y:40%;--w:clamp(80px,9vw,120px);--d:-61s"><i class="pofy" data-ci="7" data-agent="mail" data-phase=".8" data-wear="rgl"></i><div class="name">Ulak<small>Sorting your mail</small></div></div>
   </div>
   <div class="wrap">
     <ul class="proof3">
@@ -154,7 +253,7 @@
   </div>
 </section>
 
-<!-- 5. POFY'S SCREEN -->
+<!-- POFY'S SCREEN -->
 <section class="screen" id="screen">
   <div class="wrap split">
     <div>
@@ -164,7 +263,7 @@
     </div>
     <div class="reader">
       <div class="reader-head">
-        <span class="reader-face"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3"></i></span>
+        <span class="reader-face"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".3" data-wear="brt"></i></span>
         <div class="reader-who"><div class="reader-name">Pofy 1 · auth-refactor</div><div class="reader-sub"><b>Claude Code</b> · working · 14 min</div></div>
         <span class="pill-live"><i></i>Live</span>
       </div>
@@ -180,7 +279,26 @@
   </div>
 </section>
 
-<!-- 6. ISLANDS: the seabed, full width -->
+<!-- COSTUMES: every job has its costume, every costume its tool -->
+<section class="costumes" id="costumes">
+  <div class="wrap center">
+    <p class="eyebrow">Costumes</p>
+    <h2>Every job has its costume,<br>every costume its tool.</h2>
+    <p class="sub">Tell what a Pofy is doing from across the room. Reading wears a deerstalker, a command gets a hard hat and a hammer, tests get goggles and a test tube. When it uses one of your skills, it dresses for that too.</p>
+  </div>
+  <div class="cos-sea">
+    <figure class="cos" style="--d:-3s"><i class="pofy" data-ci="2" data-phase=".2" data-wear="drs,pip,mag"></i><figcaption><b>Reading</b><small>Deerstalker, magnifier</small></figcaption></figure>
+    <figure class="cos" style="--d:-11s"><i class="pofy" data-ci="3" data-phase="1.1" data-wear="hdh,ham"></i><figcaption><b>Running a command</b><small>Hard hat, hammer</small></figcaption></figure>
+    <figure class="cos" style="--d:-7s"><i class="pofy" data-ci="1" data-phase="2" data-wear="lgg,tub"></i><figcaption><b>Testing</b><small>Lab goggles, test tube</small></figcaption></figure>
+    <figure class="cos" style="--d:-15s"><i class="pofy" data-ci="5" data-phase=".7" data-wear="brt,pen"></i><figcaption><b>Editing</b><small>Painter’s beret, pen</small></figcaption></figure>
+    <figure class="cos" style="--d:-5s"><i class="pofy" data-ci="4" data-phase="1.6" data-wear="lrl,brd"></i><figcaption><b>Thinking</b><small>Laurel and beard</small></figcaption></figure>
+    <figure class="cos" style="--d:-9s"><i class="pofy" data-ci="6" data-phase="2.4" data-wear="pth"></i><figcaption><b>On the web</b><small>Explorer’s hat</small></figcaption></figure>
+    <figure class="cos wait" style="--d:-1s"><span class="halo"></span><i class="pofy" data-ci="0" data-phase=".4" data-wear="blh"></i><figcaption><b>Waiting for your OK</b><small class="y">Bellhop’s cap</small></figcaption></figure>
+    <figure class="cos" style="--d:-13s"><i class="pofy" data-ci="7" data-phase="1.3" data-wear="prs"></i><figcaption><b>Using your deck skill</b><small>Presenter: mic, bow tie</small></figcaption></figure>
+  </div>
+</section>
+
+<!-- ISLANDS: the seabed, full width -->
 <section class="islands" id="islands">
   <div class="wrap center">
     <p class="eyebrow">Islands</p>
@@ -189,8 +307,8 @@
   </div>
   <div class="isl-stage" aria-hidden="true">
     <svg class="bed" id="isl-bed" preserveAspectRatio="xMidYMax slice"></svg>
-    <div class="swim mini" style="--x:30%;--y:8%;--w:52px;--d:-14s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".5"></i></div>
-    <div class="swim mini" style="--x:66%;--y:18%;--w:42px;--d:-44s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.9"></i></div>
+    <div class="swim mini" style="--x:30%;--y:8%;--w:52px;--d:-14s"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".5" data-wear="brt,pen"></i></div>
+    <div class="swim mini" style="--x:66%;--y:18%;--w:42px;--d:-44s"><i class="pofy" data-ci="1" data-agent="codex" data-phase="1.9" data-wear="hdh,ham"></i></div>
     <div class="tw-git">
       <div class="tw-gr ahead"><i></i><span><b>web-app · 3 changes</b><small>src/app.ts, src/auth.ts, README.md</small></span></div>
       <span class="btn tiny primary">Commit &amp; push</span>
@@ -198,90 +316,149 @@
   </div>
 </section>
 
-<!-- 7. YOUR DAY -->
+<!-- PROGRESS: rewards the human's calls, not the agents' output (Notion §6, plan C5) -->
 <section class="day" id="day">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Your day</p>
-      <h2>A summary that rewards your calls.</h2>
-      <p class="sub">Real numbers, no XP. Pofyland notices the human part: how fast you answered when a Pofy was waiting.</p>
+      <p class="eyebrow">Progress</p>
+      <h2>Progress that rewards your calls, not your output.</h2>
+      <p class="sub">Agents write the code; counting their commits would reward the wrong thing. Pofyland counts the human part: answering fast, accepting work you stand by, plans approved the first time, a queue you cleared.</p>
+      <ul class="prog">
+        <li><b>Badges for good calls.</b> Stood by it, First try, Empty queue.</li>
+        <li><b>A streak with a rest day.</b> Your first day off each week doesn’t break it. No night-owl badges.</li>
+        <li><b>An album.</b> Every costume a Pofy wears is yours the first time you see it.</li>
+        <li><b>A world that grows.</b> <a href="#islands">Islands</a> rise with every commit: a pearl for each commit, a chest for each push.</li>
+      </ul>
     </div>
-    <div class="day-card">
-      <div class="day-head"><span class="day-k">Today</span><span class="day-n">17 tasks</span><span class="day-n bad">1 problem</span><span class="day-spark" id="spark"></span></div>
-      <div class="day-stats">
-        <div class="day-stat"><b data-n="5.4" data-s=" h">0</b><span>Active time</span></div>
-        <div class="day-stat"><b data-n="1.8" data-s=" M">0</b><span>Tokens</span></div>
-        <div class="day-stat"><b data-n="2140" data-s="">0</b><span>Lines changed</span></div>
-        <div class="day-stat ok"><b data-n="17" data-s="">0</b><span>Jobs done</span></div>
-        <div class="day-stat gold"><b data-n="38" data-s=" s">0</b><span>Median answer time</span><small>Fast calls · 6-day streak</small></div>
+    <div class="prog-stack">
+      <div class="day-card">
+        <div class="day-head"><span class="day-k">Today</span><span class="day-n">17 tasks</span><span class="day-n bad">1 problem</span><span class="day-spark" id="spark"></span></div>
+        <div class="day-stats">
+          <div class="day-stat"><b data-n="5.4" data-s=" h">0</b><span>Active time</span></div>
+          <div class="day-stat"><b data-n="1.8" data-s=" M">0</b><span>Tokens</span></div>
+          <div class="day-stat"><b data-n="2140" data-s="">0</b><span>Lines changed</span></div>
+          <div class="day-stat ok"><b data-n="17" data-s="">0</b><span>Jobs done</span></div>
+          <div class="day-stat gold"><b data-n="38" data-s=" s">0</b><span>Median answer time</span><small>Fast calls</small></div>
+        </div>
       </div>
-      <p class="fine">Sample values.</p>
+      <div class="day-card quest">
+        <div class="q-head"><b>Make the calls</b><span>Accepts you stood by, plans approved first time and queues you cleared</span></div>
+        <ul class="badges">
+          <li class="got"><span class="bd">✓</span><div><b>Stood by it</b><small>5+ accepts, none walked back</small></div><i style="--v:1"></i></li>
+          <li><span class="bd">◇</span><div><b>First try</b><small>3+ plans, all approved first time</small></div><i style="--v:.66"></i></li>
+          <li><span class="bd">◇</span><div><b>Empty queue</b><small>Cleared several waiting cards, 3 times</small></div><i style="--v:.33"></i></li>
+        </ul>
+        <div class="streak">
+          <span class="st-k">7-day streak</span>
+          <span class="st-days"><i class="on"></i><i class="on"></i><i class="rest" title="Rest day">🌙</i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on today"></i></span>
+        </div>
+        <div class="album">
+          <span class="st-k">Album</span>
+          <span class="al-row">
+            <i class="pofy" data-ci="2" data-phase=".2" data-wear="drs,pip"></i>
+            <i class="pofy" data-ci="3" data-phase="1" data-wear="hdh"></i>
+            <i class="pofy" data-ci="1" data-phase="1.8" data-wear="lgg"></i>
+            <i class="pofy" data-ci="4" data-phase=".6" data-wear="lrl,brd"></i>
+            <i class="pofy" data-ci="0" data-phase="2.3" data-wear="blh"></i>
+            <i class="pofy locked" data-fill="#2a4448" data-phase="1.2"></i>
+            <i class="pofy locked" data-fill="#2a4448" data-phase="2.6"></i>
+          </span>
+        </div>
+        <p class="fine">Sample values.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 8. PRIVACY -->
+<!-- WHILE YOU WERE AWAY -->
+<section class="away" id="away">
+  <div class="wrap split rev">
+    <div class="away-card">
+      <p class="away-k">While you were away · 2 h</p>
+      <h3 class="away-h">3 jobs done, 1 problem and 2 calls waiting for you.</h3>
+      <div class="away-sec"><span class="away-t y">Waiting for you · 2</span>
+        <div class="aw-row wait"><img src="img/agent-claude.png" alt=""><div><b>Wants to run a command · deploy the pairing flow to staging</b><small>Phygital app · Pofy 3 · 4 turns · 38 min ago</small></div><span class="aw-go">Decide ›</span></div>
+        <div class="aw-row wait"><img src="img/agent-codex.png" alt=""><div><b>Plan ready · migrate the API to the new auth</b><small>api · Pofy 1 · 2 turns · 1 h ago</small></div><span class="aw-go">Decide ›</span></div>
+      </div>
+      <div class="away-sec"><span class="away-t">Problems · 1</span>
+        <div class="aw-row bad"><img src="img/agent-antigravity.png" alt=""><div><b>A test failed · fix the flaky e2e run</b><small>web-app · Pofy 4 · 3 turns · 52 min ago</small></div><span class="aw-go">Screen ›</span></div>
+      </div>
+      <div class="away-sec"><span class="away-t">Done · 3</span>
+        <div class="aw-row ok"><img src="img/agent-claude.png" alt=""><div><b>Apply coupons in the cart</b><small>checkout · Pofy 2 · committed · 1 h ago</small></div><span class="aw-go">Screen ›</span></div>
+        <div class="aw-more">2 more</div>
+      </div>
+      <div class="away-foot"><span class="btn tiny primary">Go to the first call</span><span class="btn tiny">Later</span></div>
+    </div>
+    <div>
+      <p class="eyebrow">While you were away</p>
+      <h2>Back from lunch? One card.</h2>
+      <p class="sub">Step away for twenty minutes or two hours. When you come back, Pofyland shows what finished, what went wrong and what is waiting, the most important call first. One tap takes you to it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
 <section class="privacy" id="privacy">
   <div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h2>On your Mac. Your accounts.<br>No extra credits.</h2>
+    <p class="sub">Your code, prompts and project names never leave your Mac.</p>
     <ul class="tiles">
       <li><i>⌘</i><b>Runs on your Mac</b>With the agents you already pay for. Nothing to host.</li>
       <li><i>⚿</i><b>Your own accounts</b>We never ask for your keys.</li>
-      <li><i>◌</i><b>No servers of ours</b>Nothing leaves your machine. Nothing to sign up for.</li>
-      <li><i>⌥</i><b>Open repo</b>Read the code, the installer and the releases.</li>
+      <li><i>◌</i><b>Only an anonymous count</b>A random install ID, app version and daily counts help us see if Pofyland is used. No names, paths or prompts. One switch turns it off, and you can see exactly what is sent.</li>
+      <li><i>⌥</i><b>Open repo</b>Read the code, the installer and the releases. No account to sign up for.</li>
     </ul>
   </div>
 </section>
 
-<!-- 9. SOCIAL PROOF (placeholder) -->
-<section class="proof" id="proof">
+<!-- GET STARTED -->
+<section class="start" id="start">
+  <div class="wrap center">
+    <p class="eyebrow">Get started</p>
+    <h2>Your first Pofy in two minutes.</h2>
+    <p class="sub">No terminal, no Xcode, no Node. The app carries everything it needs.</p>
+  </div>
   <div class="wrap">
-    <div class="placeholder-tag">Placeholder · to be replaced after the 5-user test</div>
-    <div class="proof-grid">
-      <a class="gh" href="https://github.com/konuksev/Pofyland"><small>GitHub stars</small><b>— ★</b><span>Live count comes later</span></a>
-      <blockquote><p>“Quote from the 5-user test goes here.”</p><cite>Name, role</cite></blockquote>
-      <blockquote><p>“Second quote goes here.”</p><cite>Name, role</cite></blockquote>
+    <ol class="steps3">
+      <li><span class="n">1</span><b>Download and open</b><p>Drag Pofyland to Applications. The first time, right-click it and choose Open.</p></li>
+      <li><span class="n">2</span><b>The wizard sets it up</b><p>It asks for notifications, installs the Claude Code plugin for you and shows a QR code for your phone.</p></li>
+      <li><span class="n">3</span><b>Start a session</b><p>Open Claude Code as usual. Within seconds a new Pofy swims into the sea.</p><span class="s3-pofy" aria-hidden="true"><i class="pofy" data-ci="2" data-agent="claude" data-phase=".6" data-happy></i></span></li>
+    </ol>
+    <div class="start-cta">
+      <a class="btn primary" href="https://github.com/konuksev/Pofyland/releases/latest">Download for Mac</a>
+      <span class="fine">Apple silicon and Intel · macOS 13+ · Free</span>
     </div>
   </div>
 </section>
 
-<!-- 10. STUDIO -->
-<section class="studio" id="studio">
-  <div class="wrap narrow center">
-    <p class="eyebrow">For creative teams</p>
-    <h2>Poflow Studio is coming.</h2>
-    <p class="sub">The same calm sea for design and content teams: shared agents, shared calls. Tell us you are interested.</p>
-    <a class="btn primary" href="mailto:hello@pofyland.com?subject=Poflow%20Studio%20waitlist">Join the waitlist</a>
-    <p class="fine">Placeholder: opens your mail app. No backend in v1.</p>
-  </div>
-</section>
-
-<!-- 11. FAQ + FOOTER -->
+<!-- FAQ + FOOTER -->
 <section class="faq" id="faq">
   <div class="wrap narrow">
     <h2>Questions</h2>
     <details><summary>What is Pofyland?</summary><p>A calm, always-on aquarium for your AI agents on the Mac. Each Claude Code, Codex or Antigravity session is a jellyfish called a Pofy.</p></details>
     <details><summary>Does it cost extra credits?</summary><p>No. It runs on your Mac with your own accounts. Pofyland adds no usage of its own.</p></details>
-    <details><summary>Does my code leave my Mac?</summary><p>Pofyland does not send anything to our servers.</p></details>
-    <details><summary>How do I get notified on my phone?</summary><p>Open the Pofyland PWA on your phone and allow notifications. Pofys that need you send a Web Push.</p></details>
-    <details><summary>Which Macs are supported?</summary><p>Apple silicon and Intel. Install with the one-line command or the dmg from the latest release.</p></details>
-    <details><summary>Which agents work?</summary><p>Claude Code, Codex and Antigravity sessions, plus Ulak, our mail agent.</p></details>
+    <details><summary>Does my code leave my Mac?</summary><p>No. Your code, prompts, file paths and project names stay on your Mac. Pofyland sends only an anonymous count: a random install ID, the app version and daily numbers (how many Pofys, answers on Mac or phone). It is on by default, the setup wizard tells you, and one switch in the menu turns it off. “What is sent?” shows the exact data.</p></details>
+    <details><summary>How do I get notified on my phone?</summary><p>Scan the QR code in the setup wizard, add Pofyland to your home screen and allow notifications. Pofys that need you send a Web Push. Your phone talks straight to your Mac, with no cloud in between, so it needs the same Wi-Fi or <a href="https://tailscale.com">Tailscale</a> (free) to reach it from anywhere. A relay that works without Tailscale is planned.</p></details>
+    <details><summary>Which Macs are supported?</summary><p>Apple silicon and Intel, macOS 13 or later. Install with the one-line command or the dmg from the latest release. The dmg is not notarized yet, so the first time, right-click Pofyland and choose Open.</p></details>
+    <details><summary>Which agents work?</summary><p>Claude Code out of the box. Codex, Antigravity and Ulak, our mail agent, are one switch away in settings.</p></details>
+    <details><summary>Which languages?</summary><p>English and Turkish. Pofyland follows your system language, and you can switch it on the day card.</p></details>
     <details><summary>Is it open?</summary><p>The repo, installer, wiki and releases are public on GitHub.</p></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top"><img src="img/pofy-mark.svg" alt="" width="26" height="26">Pofyland</a>
-    <span>by <b>Poflow</b></span>
+    <a class="brand" href="#top"><img src="img/pofy-mark.svg" alt="" width="22" height="22">Pofyland</a>
+    <span>by <b>Poflow</b> · © 2026</span>
+    <a class="team-note" href="mailto:hello@pofyland.com?subject=Pofyland%20for%20teams">Using Pofyland with a team? Tell us ›</a>
     <span class="links"><a href="https://github.com/konuksev/Pofyland">GitHub</a><a href="https://github.com/konuksev/Pofyland/releases/latest">Releases</a><a href="https://github.com/konuksev/Pofyland/wiki">Wiki</a></span>
-    <span class="fine">© 2026 Poflow</span>
   </div>
-  <svg class="bed foot-bed" id="foot-bed" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </footer>
 
-<script src="pofy.js"></script>
-<script src="app.js"></script>
+<script src="wear.js?v=202611221341"></script>
+<script src="pofy.js?v=202611221341"></script>
+<script src="app.js?v=202611221341"></script>
+<script src="chaos.js?v=202611221341"></script>
 </body>
 </html>
