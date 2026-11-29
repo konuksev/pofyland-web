@@ -8,6 +8,8 @@ Pofyland is made by Poflow (https://poflow.studio), a creative technology studio
 - Source, installer, wiki: https://github.com/konuksev/Pofyland
 - Download (latest release, dmg): https://github.com/konuksev/Pofyland/releases/latest
 - Install: `curl -fsSL https://raw.githubusercontent.com/konuksev/Pofyland/main/install.sh | sh`
+- Contact: huseyin@poflow.studio (Hüseyin Konukseven, founder: https://www.linkedin.com/in/huseyinkonukseven/)
+- Social: https://x.com/pofyland · https://www.instagram.com/pofyland/ · https://www.threads.com/@pofyland · https://www.youtube.com/@pofy-land · https://www.tiktok.com/@pofyland · https://www.facebook.com/pofyland
 - Price: free
 - Platform: macOS 13 or later, Apple silicon and Intel
 - Languages: English and Turkish

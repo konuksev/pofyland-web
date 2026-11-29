@@ -477,7 +477,13 @@ footer{position:relative;padding:22px 0 30px;box-shadow:0 -1px 0 #75adb626;overf
 .foot .fine{margin:0;font-size:12.5px}
 .foot b{color:var(--ink);font-weight:500}
 .foot-bed{display:none}
-@media(max-width:800px){.foot .links{margin-left:0;width:100%}}
+.foot2{margin-top:14px;font-size:13px}
+.foot .social{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot .social a,.foot .contact a{color:var(--ink-body)}
+.foot .social a:hover,.foot .contact a:hover{color:var(--ink)}
+.foot .contact{margin-left:auto}
+.foot .contact a{text-decoration:underline;text-decoration-color:#75adb655;text-underline-offset:3px}
+@media(max-width:800px){.foot .links,.foot .contact{margin-left:0;width:100%}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal,.feed li{opacity:1;transform:none}}
 
@@ -486,3 +492,42 @@ footer{position:relative;padding:22px 0 30px;box-shadow:0 -1px 0 #75adb626;overf
 
 /* waiting vs back-at-work costume on the same Pofy (the moment) */
 .mpofy .wwork,.pw .wwork{display:none!important}.mac.done .mpofy .wwait,.phone:not(.waiting) .pw .wwait{display:none!important}.mac.done .mpofy .wwork,.phone:not(.waiting) .pw .wwork{display:block!important}
+
+/* the film */
+.film{padding:40px 0 24px}
+.film .eyebrow.center{text-align:center}
+.film-box{position:relative;max-width:960px;margin:0 auto;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 30px 80px #0006}
+.film-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1a1d}
+.film-play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border:0;border-radius:50%;background:var(--acc);color:var(--on-cta);font-size:24px;cursor:pointer;transition:transform .2s var(--ease),opacity .2s}
+.film-play span{display:block;transform:translateX(2px)}
+.film-play:hover{transform:scale(1.06)}
+.film-box.playing .film-play{opacity:0;pointer-events:none}
+
+/* teams + waitlist */
+.teams{padding:96px 0}
+.wl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:520px;margin:30px auto 0}
+.wl input[type=email]{flex:1 1 240px;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:#f4fbfc0f;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:16px}
+.wl input[type=email]::placeholder{color:#8fb0b6aa}
+.wl input[type=email]:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.wl .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl-team{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;color:var(--ink-body);font-size:14px;cursor:pointer}
+.wl-team input{accent-color:var(--acc);width:16px;height:16px}
+.wl-msg{width:100%;min-height:22px;font-size:14px;color:var(--ink-body)}
+.wl-msg.ok{color:var(--acc)}.wl-msg.err{color:var(--err)}
+.wl.done input[type=email],.wl.done button,.wl.done .wl-team{display:none}
+.teams .fine a,.prose a{text-decoration:underline;text-decoration-color:#9fdde655;text-underline-offset:3px}
+.stars{font-size:13px;color:var(--ink-body);margin-left:6px}.stars b{font-weight:500;color:var(--ink)}
+
+/* simple pages: privacy, 404 */
+.doc .nav{position:sticky;justify-content:space-between}
+.prose{padding:64px 20px 80px}
+.prose h1{font-size:clamp(34px,6vw,56px);margin-bottom:18px}
+.prose h2{font-size:clamp(26px,3.6vw,34px);margin:48px 0 12px}
+.prose h3{margin:28px 0 8px}
+.prose p,.prose li{color:var(--ink-body);margin-top:10px}
+.prose ul{padding-left:20px}
+.prose .sub{max-width:none}
+.lost{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}
+.lost-pofy{width:96px;margin-bottom:22px;animation:drift 7s ease-in-out infinite}
+.lost .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+@keyframes drift{50%{transform:translate(10px,-14px) rotate(4deg)}}

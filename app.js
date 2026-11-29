@@ -135,3 +135,51 @@
   addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure()
   $('#approve').addEventListener('click', () => scrollTo({ top: sec.offsetTop + (sec.offsetHeight - innerHeight) * .82 }))
 })()
+
+// ---- the film: one tap to play, poster until then ----
+;(() => {
+  const v = document.getElementById('filmv'), b = document.getElementById('filmplay')
+  if (!v || !b) return
+  const box = v.parentElement
+  b.addEventListener('click', () => { v.controls = true; v.play(); v.focus() })
+  v.addEventListener('play', () => box.classList.add('playing'))
+  v.addEventListener('ended', () => box.classList.remove('playing'))
+})()
+
+// ---- GitHub stars (public API, cached for an hour) ----
+;(() => {
+  const el = document.getElementById('stars'); if (!el) return
+  const show = n => { if (n > 0) { el.querySelector('b').textContent = n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n; el.hidden = false } }
+  try { const c = JSON.parse(localStorage.getItem('pl-stars') || 'null'); if (c && Date.now() - c.t < 36e5) return show(c.n) } catch {}
+  fetch('https://api.github.com/repos/konuksev/Pofyland').then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return; show(j.stargazers_count)
+    try { localStorage.setItem('pl-stars', JSON.stringify({ n: j.stargazers_count, t: Date.now() })) } catch {}
+  }).catch(() => {})
+})()
+
+// ---- waitlist ----
+;(() => {
+  const f = document.getElementById('wl'); if (!f) return
+  const API = 'https://pofyland-waitlist.WORKERS_SUBDOMAIN.workers.dev/join'
+  const msg = document.getElementById('wl-msg')
+  const say = (t, c) => { msg.textContent = t; msg.className = 'wl-msg ' + (c || '') }
+  f.addEventListener('submit', async e => {
+    e.preventDefault()
+    const email = f.email.value.trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('That email doesn’t look right.', 'err')
+    if (API.includes('WORKERS_SUBDOMAIN')) { // list backend not deployed yet: fall back to an email
+      location.href = 'mailto:huseyin@poflow.studio?subject=' + encodeURIComponent('Pofyland waitlist' + (f.team.checked ? ' (team)' : '')) + '&body=' + encodeURIComponent('Please add ' + email + ' to the Pofyland waitlist.')
+      return say('Your mail app should open with the request ready to send.', 'ok')
+    }
+    const btn = f.querySelector('button'); btn.disabled = true; say('Joining…')
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, team: f.team.checked, hp: f.hp.value, src: 'teams' }) })
+      if (!r.ok) throw new Error(r.status)
+      f.classList.add('done'); say('You’re on the list. We’ll write when there’s something to try.', 'ok')
+    } catch {
+      btn.disabled = false
+      say('Couldn’t reach the list. Email huseyin@poflow.studio and we’ll add you.', 'err')
+    }
+  })
+})()

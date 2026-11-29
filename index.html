@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","@id":"https://pofyland.com/#app","name":"Pofyland","url":"https://pofyland.com/","description":"A free macOS app that shows Claude Code, Codex and Antigravity agent sessions as live jellyfish in a calm aquarium. Sessions waiting on you send a push to your phone so you can approve or answer from anywhere. Runs locally with your own accounts.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 13 or later","softwareVersion":"1.0.4","downloadUrl":"https://github.com/konuksev/Pofyland/releases/latest","installUrl":"https://github.com/konuksev/Pofyland/releases/latest","image":"https://pofyland.com/img/og.png","inLanguage":["en","tr"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://poflow.studio/#organization"},"sameAs":["https://github.com/konuksev/Pofyland","https://x.com/pofyland"]},
-{"@type":"Organization","@id":"https://poflow.studio/#organization","name":"Poflow","url":"https://poflow.studio/"},
+{"@type":"SoftwareApplication","@id":"https://pofyland.com/#app","name":"Pofyland","url":"https://pofyland.com/","description":"A free macOS app that shows Claude Code, Codex and Antigravity agent sessions as live jellyfish in a calm aquarium. Sessions waiting on you send a push to your phone so you can approve or answer from anywhere. Runs locally with your own accounts.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 13 or later","softwareVersion":"1.0.4","downloadUrl":"https://github.com/konuksev/Pofyland/releases/latest","installUrl":"https://github.com/konuksev/Pofyland/releases/latest","image":"https://pofyland.com/img/og.png","inLanguage":["en","tr"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://poflow.studio/#organization"},"sameAs":["https://github.com/konuksev/Pofyland","https://x.com/pofyland","https://www.instagram.com/pofyland/","https://www.threads.com/@pofyland","https://www.youtube.com/@pofy-land","https://www.tiktok.com/@pofyland","https://www.facebook.com/pofyland"]},
+{"@type":"Organization","@id":"https://poflow.studio/#organization","name":"Poflow","url":"https://poflow.studio/","email":"huseyin@poflow.studio","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"huseyin@poflow.studio","availableLanguage":["en","tr"]},"founder":{"@type":"Person","@id":"https://pofyland.com/#founder","name":"Hüseyin Konukseven","email":"huseyin@poflow.studio","sameAs":["https://www.linkedin.com/in/huseyinkonukseven/"]},"sameAs":["https://www.linkedin.com/company/poflow/","https://www.instagram.com/poflow.studio/"]},
 {"@type":"WebSite","@id":"https://pofyland.com/#website","name":"Pofyland","url":"https://pofyland.com/","publisher":{"@id":"https://poflow.studio/#organization"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is Pofyland?","acceptedAnswer":{"@type":"Answer","text":"A calm, always-on aquarium for your AI agents on the Mac. Each Claude Code, Codex or Antigravity session is a jellyfish called a Pofy."}},
@@ -38,7 +38,7 @@
 ]}
 ]}
 </script>
-<link rel="stylesheet" href="style.css?v=202611221341">
+<link rel="stylesheet" href="style.css?v=202611291930">
 </head>
 <body>
 
@@ -63,6 +63,7 @@
     <a href="#team">The team</a>
     <a href="#privacy">Privacy</a>
     <a href="#start">Get started</a>
+    <a href="#teams">Teams</a>
     <a href="#faq">FAQ</a>
   </nav>
   <a class="btn sm" href="https://github.com/konuksev/Pofyland/releases/latest">Download</a>
@@ -85,7 +86,7 @@
     <p class="lede">A calm, always-on aquarium for your AI agents. Run them from your pocket.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/konuksev/Pofyland/releases/latest">Download for Mac</a>
-      <a class="btn" href="https://github.com/konuksev/Pofyland">GitHub ↗</a>
+      <a class="btn" href="https://github.com/konuksev/Pofyland">GitHub <span class="stars" id="stars" hidden>★ <b></b></span> ↗</a>
     </div>
     <button class="copycmd" id="copycmd" type="button" aria-label="Copy install command">
       <code>curl -fsSL https://raw.githubusercontent.com/konuksev/Pofyland/main/install.sh | sh</code>
@@ -116,6 +117,19 @@
       <li>It starts with one agent.</li><li>Then a second. And a third.</li><li>Then a dozen terminals.</li>
       <li>Which one is waiting for you? A permission prompt sits unanswered in a buried terminal tab.</li><li>There’s a calmer way.</li>
     </ol>
+  </div>
+</section>
+
+<!-- THE FILM -->
+<section class="film" id="film">
+  <div class="wrap">
+    <p class="eyebrow center">Watch · 41 seconds</p>
+    <div class="film-box reveal">
+      <video id="filmv" playsinline preload="none" poster="video/pofyland-film.jpg" width="1280" height="720" aria-label="Pofyland in 41 seconds: which one is waiting for you?">
+        <source src="video/pofyland-film.mp4" type="video/mp4">
+      </video>
+      <button class="film-play" id="filmplay" type="button" aria-label="Play the 41-second film"><span>▶</span></button>
+    </div>
   </div>
 </section>
 
@@ -432,13 +446,31 @@
   </div>
 </section>
 
+<!-- FOR TEAMS + WAITLIST -->
+<section class="teams" id="teams">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Pofyland for teams · coming</p>
+    <h2>One sea for the whole studio.</h2>
+    <p class="sub">Shared islands, who approves what, and a link your client can accept from. We are building it with our own studio first. Leave your email for early access and release news.</p>
+    <form class="wl" id="wl" novalidate>
+      <label class="sr-only" for="wl-email">Email</label>
+      <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@studio.com" required>
+      <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit">Join the waitlist</button>
+      <label class="wl-team"><input type="checkbox" name="team" checked> I'd use it with a team</label>
+      <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="fine">No spam. One email when there's something to try. <a href="privacy">Privacy</a></p>
+  </div>
+</section>
+
 <!-- FAQ + FOOTER -->
 <section class="faq" id="faq">
   <div class="wrap narrow">
     <h2>Questions</h2>
     <details><summary>What is Pofyland?</summary><p>A calm, always-on aquarium for your AI agents on the Mac. Each Claude Code, Codex or Antigravity session is a jellyfish called a Pofy.</p></details>
     <details><summary>Does it cost extra credits?</summary><p>No. It runs on your Mac with your own accounts. Pofyland adds no usage of its own.</p></details>
-    <details><summary>Does my code leave my Mac?</summary><p>No. Your code, prompts, file paths and project names stay on your Mac. Pofyland sends only an anonymous count: a random install ID, the app version and daily numbers (how many Pofys, answers on Mac or phone). It is on by default, the setup wizard tells you, and one switch in the menu turns it off. “What is sent?” shows the exact data.</p></details>
+    <details><summary>Does my code leave my Mac?</summary><p>No. Your code, prompts, file paths and project names stay on your Mac. Pofyland sends only an anonymous count: a random install ID, the app version and daily numbers (how many Pofys, answers on Mac or phone). It is on by default, the setup wizard tells you, and one switch in the menu turns it off. “What is sent?” shows the exact data. Details: <a href="privacy">Privacy</a>.</p></details>
     <details><summary>How do I get notified on my phone?</summary><p>Scan the QR code in the setup wizard, add Pofyland to your home screen and allow notifications. Pofys that need you send a Web Push. Your phone talks straight to your Mac, with no cloud in between, so it needs the same Wi-Fi or <a href="https://tailscale.com">Tailscale</a> (free) to reach it from anywhere. A relay that works without Tailscale is planned.</p></details>
     <details><summary>Which Macs are supported?</summary><p>Apple silicon and Intel, macOS 13 or later. Install with the one-line command or the dmg from the latest release. The dmg is not notarized yet, so the first time, right-click Pofyland and choose Open.</p></details>
     <details><summary>Which agents work?</summary><p>Claude Code out of the box. Codex, Antigravity and Ulak, our mail agent, are one switch away in settings.</p></details>
@@ -450,15 +482,26 @@
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top"><img src="img/pofy-mark.svg" alt="" width="22" height="22">Pofyland</a>
-    <span>by <b>Poflow</b> · © 2026</span>
-    <a class="team-note" href="mailto:hello@pofyland.com?subject=Pofyland%20for%20teams">Using Pofyland with a team? Tell us ›</a>
-    <span class="links"><a href="https://github.com/konuksev/Pofyland">GitHub</a><a href="https://github.com/konuksev/Pofyland/releases/latest">Releases</a><a href="https://github.com/konuksev/Pofyland/wiki">Wiki</a></span>
+    <span>by <a href="https://poflow.studio/"><b>Poflow</b></a> · © 2026</span>
+    <a class="team-note" href="#teams">Using Pofyland with a team? Join the waitlist ›</a>
+    <span class="links"><a href="https://github.com/konuksev/Pofyland">GitHub</a><a href="https://github.com/konuksev/Pofyland/releases/latest">Releases</a><a href="https://github.com/konuksev/Pofyland/wiki">Wiki</a><a href="privacy">Privacy</a></span>
+  </div>
+  <div class="wrap foot foot2">
+    <nav class="social" aria-label="Pofyland on social media">
+      <a href="https://x.com/pofyland" rel="me noopener">X</a>
+      <a href="https://www.instagram.com/pofyland/" rel="me noopener">Instagram</a>
+      <a href="https://www.threads.com/@pofyland" rel="me noopener">Threads</a>
+      <a href="https://www.youtube.com/@pofy-land" rel="me noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@pofyland" rel="me noopener">TikTok</a>
+      <a href="https://www.facebook.com/pofyland" rel="me noopener">Facebook</a>
+    </nav>
+    <span class="contact">Contact <a href="mailto:huseyin@poflow.studio">huseyin@poflow.studio</a> · Made by <a href="https://www.linkedin.com/in/huseyinkonukseven/" rel="author noopener">Hüseyin Konukseven</a></span>
   </div>
 </footer>
 
 <script src="wear.js?v=202611221341"></script>
 <script src="pofy.js?v=202611221341"></script>
-<script src="app.js?v=202611221341"></script>
+<script src="app.js?v=202611291930"></script>
 <script src="chaos.js?v=202611221341"></script>
 </body>
 </html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Pofyland</title>
+<meta name="description" content="What Pofyland and pofyland.com collect, and what never leaves your Mac.">
+<meta name="theme-color" content="#0d1a1d">
+<link rel="canonical" href="https://pofyland.com/privacy">
+<link rel="icon" type="image/svg+xml" href="img/pofy-mark.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=202611291930">
+</head>
+<body class="doc">
+<header class="nav"><a class="brand" href="/"><img src="img/pofy-mark.svg" alt="" width="26" height="26">Pofyland</a><a class="btn sm" href="https://github.com/konuksev/Pofyland/releases/latest">Download</a></header>
+<main class="wrap narrow prose">
+  <p class="eyebrow">Privacy</p>
+  <h1>What leaves your Mac, and what never does.</h1>
+  <p class="sub">Last updated 29 November 2026. Pofyland is made by Poflow Yaratıcı Teknolojiler ve Yazılım A.Ş., Istanbul. Questions: <a href="mailto:huseyin@poflow.studio">huseyin@poflow.studio</a>.</p>
+
+  <h2>The app</h2>
+  <p>Pofyland runs on your Mac with the agent accounts you already have. Your code, prompts, messages, file paths, project names and session titles stay on your Mac. We never ask for your API keys.</p>
+
+  <h3>Anonymous usage count</h3>
+  <p>So we can see how many people use Pofyland, which versions they run and where setup gets stuck, the app sends an anonymous count about once a day to our own Cloudflare Worker. It is on by default, the setup wizard tells you, and you can turn it off at any time: Pofyland menu → <b>Anonymous count</b>. <b>What's sent?</b> there shows the exact next upload.</p>
+  <p>What is sent:</p>
+  <ul>
+    <li>a random install ID (made on your Mac, not tied to you or your hardware)</li>
+    <li>Pofyland version, CPU type, macOS version and interface language</li>
+    <li>one-time setup steps: first open, plugin installed, first Pofy live, phone connected, wizard finished, update succeeded or failed</li>
+    <li>a daily summary of numbers: how long Pofyland was open on the Mac and phone, how many waiting cards were answered on the Mac, phone or elsewhere, how often each panel was opened, which agent bridges are on</li>
+  </ul>
+  <p>What is never sent: project or folder names, file paths, prompts, messages, code, commit text, session titles, email addresses, account names, computer names or serial numbers. The Worker does not store your IP address, only the country code Cloudflare derives from it.</p>
+  <p>Turning the count off sends one final “turned off” signal, deletes the local queue and sends nothing else. The update check then asks GitHub directly.</p>
+
+  <h3>Your phone</h3>
+  <p>Your phone talks straight to your Mac over the same Wi-Fi or your own Tailscale network. Notifications use standard Web Push, delivered by your phone's push service (Apple or Google). There is no Pofyland cloud in between.</p>
+
+  <h2>This website</h2>
+  <ul>
+    <li>No cookies, no analytics, no trackers, no ads.</li>
+    <li>The site is hosted on GitHub Pages; GitHub may log basic request data (such as IP address) for security, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>.</li>
+    <li>The star count next to the GitHub button is read from GitHub's public API by your browser.</li>
+    <li>The film plays from this site; nothing is loaded from YouTube until you click a YouTube link.</li>
+  </ul>
+
+  <h3>The waitlist</h3>
+  <p>If you join the waitlist we store your email address, whether you ticked “with a team”, the date and a country code (no IP address), in a Cloudflare D1 database we control. We use it only to send Pofyland news and, if you asked, early access to team features. We never sell or share it. To be removed, email <a href="mailto:huseyin@poflow.studio?subject=Remove%20me%20from%20the%20Pofyland%20waitlist">huseyin@poflow.studio</a> and we delete it; every email we send has the same option.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask what we hold about you, ask us to correct or delete it, or object to its use, under the GDPR and Türkiye's KVKK. Write to <a href="mailto:huseyin@poflow.studio">huseyin@poflow.studio</a>; we answer within 30 days.</p>
+  <p class="fine"><a href="/">← Back to Pofyland</a></p>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="/"><img src="img/pofy-mark.svg" alt="" width="22" height="22">Pofyland</a><span>by <a href="https://poflow.studio/"><b>Poflow</b></a> · © 2026</span><span class="links"><a href="/privacy">Privacy</a><a href="mailto:huseyin@poflow.studio">Contact</a></span></div></footer>
+</body>
+</html>
