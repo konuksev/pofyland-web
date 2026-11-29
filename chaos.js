@@ -86,7 +86,7 @@
     add({ app: 'claude', at: 0.75, ...(P ? { x: 40, y: 300, w: 480, h: 320 } : { x: 330, y: 300, w: 620, h: 360 }), proj: 'DOOH Live Wall', manual: { cmd: 'claude', c0: 1.0, c1: 1.35, go: 1.5, ask: ASK.claude[0], a0: 1.75, a1: 2.45, send: 2.6 } })
     add({ app: 'codex', at: 2.85, ...(P ? { x: 130, y: 560, w: 470, h: 290 } : { x: 1000, y: 380, w: 600, h: 330 }), proj: 'Creative Automation', manual: { cmd: 'codex', c0: 3.0, c1: 3.25, go: 3.35, ask: ASK.claude[1], a0: 3.45, a1: 3.9, send: 4.0 } })
     add({ app: 'agy', at: 3.55, ...(P ? { x: 30, y: 800, w: 480, h: 290 } : { x: 520, y: 620, w: 580, h: 320 }), proj: 'Brief Flow', manual: { cmd: 'agy', c0: 3.7, c1: 3.85, go: 3.95, ask: ASK.agy[0], a0: 4.05, a1: 4.4, send: 4.5 } })
-    const N = P ? 16 : 30, C0 = 4.7, C1 = 9.3
+    const N = P ? 10 : 18, C0 = 4.7, C1 = 9.3
     for (let i = 0; i < N; i++) {
       const q = i / (N - 1), at = C0 + (C1 - C0 - .2) * Math.pow(q, .62)
       const app = pick(['claude', 'claude', 'codex', 'agy'])
@@ -114,7 +114,7 @@
     const MSG = { claude: ['needs your permission', 'is waiting for your answer', 'finished. 12 banners rendered', 'wants to run git push'], codex: ['Approval requested', 'Task complete. 14 tests passed', 'Command needs approval'], agy: ['Waiting for your input', 'Agent finished. 4 visuals ready', 'Allow command?'] }
     const APP = { claude: ['Claude Code', 'img/agent-claude.png'], codex: ['Codex', 'img/agent-codex.png'], agy: ['Antigravity', 'img/agent-antigravity.png'] }
     NOTES = [[6.4, 'claude', 'DOOH Live Wall', MSG.claude[0]], [7.0, 'codex', 'Creative Automation', MSG.codex[0]], [7.6, 'agy', 'Brief Flow', MSG.agy[0]]]
-    for (let t = 7.85; t < C1 - .05; t += lerp(.32, .12, (t - 7.8) / (C1 - 7.8))) { const app = pick(['claude', 'claude', 'codex', 'agy']); NOTES.push([t, app, pick(PROJ), pick(MSG[app])]) }
+    for (let t = 7.85; t < C1 - .05; t += lerp(.42, .24, (t - 7.8) / (C1 - 7.8))) { const app = pick(['claude', 'claude', 'codex', 'agy']); NOTES.push([t, app, pick(PROJ), pick(MSG[app])]) }
     notes.innerHTML = ''
     NOTES.forEach(n => {
       const el = document.createElement('div')
@@ -150,7 +150,7 @@
   let shown = -1
   function render(t) {
     // Desktop wallpaper over the page's sea; it drains away as the windows flow into the water.
-    bg.style.opacity = (lerp(.25, 1, ramp(t, 4.7, 9.3)) * ramp(t, 0, .6) * (1 - ramp(t, 9.8, 11)) ).toFixed(3)
+    bg.style.opacity = (lerp(.2, .72, ramp(t, 4.7, 9.3)) * ramp(t, 0, .6) * (1 - ramp(t, 9.8, 11)) ).toFixed(3)
     for (const o of W) {
       const fk = Math.pow(ramp(t, o.fly, o.fly + .75), 2)   // ease-in, like the video
       const on = t >= o.at && fk < 1
@@ -214,7 +214,7 @@
   function tick(now) {
     raf = 0
     clock = now / 1000
-    cur = reduced || cur < 0 ? target : lerp(cur, target, .16)
+    cur = reduced || cur < 0 ? target : lerp(cur, target, window.lenis ? .4 : .16)
     render(cur)
     if (visible && (Math.abs(cur - target) > .002 || !reduced)) raf = requestAnimationFrame(tick)
   }

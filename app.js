@@ -1,3 +1,7 @@
+// Smooth, inertial page scroll (wheel/trackpad). Touch keeps native scrolling; reduced-motion users get none.
+if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  window.lenis = new Lenis({ autoRaf: true, lerp: .085, wheelMultiplier: .95, anchors: { offset: 0, duration: 1.4 } });
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -128,12 +132,12 @@
   }
   function tick() {
     raf = 0
-    const next = reduced ? target : lerp(shown < 0 ? target : shown, target, .18)
+    const next = reduced ? target : lerp(shown < 0 ? target : shown, target, window.lenis ? .4 : .18)
     if (Math.abs(next - target) > .0005) raf = requestAnimationFrame(tick)
     shown = next; apply(next)
   }
   addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure()
-  $('#approve').addEventListener('click', () => scrollTo({ top: sec.offsetTop + (sec.offsetHeight - innerHeight) * .82 }))
+  $('#approve').addEventListener('click', () => (y => window.lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y }))(sec.offsetTop + (sec.offsetHeight - innerHeight) * .82))
 })()
 
 // ---- the film: one tap to play, poster until then ----

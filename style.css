@@ -9,6 +9,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto;scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
@@ -128,7 +129,7 @@ body>:not(.deep){position:relative;z-index:1}
 
 /* ---- the chaos: scroll-driven terminals (kaos video), --- */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.chaos{padding:0;height:560vh}
+.chaos{padding:0;height:320vh}
 .chaos-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
 .cbg{position:absolute;inset:0;opacity:0;background:radial-gradient(70% 60% at 50% 60%,#05101266,#050d0fdd)}
 .desk{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
@@ -172,7 +173,7 @@ body>:not(.deep){position:relative;z-index:1}
 .cfish .halo,.cfish .cap{opacity:0;transition:opacity .6s}
 .csea.ask .cfish .halo,.csea.ask .cfish .cap{opacity:1}
 @media(max-width:800px){
-  .chaos{height:500vh}
+  .chaos{height:300vh}
   .cnotes{left:24px;right:24px;width:auto}
   .nt{padding:7px 10px;border-radius:13px;gap:8px}.nt img{width:24px;height:24px;border-radius:6px}.nt div{font-size:11px}.nt b i{font-size:10px}
   .ccap{top:12%}
